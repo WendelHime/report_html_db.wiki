@@ -1,4 +1,3 @@
-# Setup
 Supposing you already have installed tools like BLAST+, the platform EGene2, PostgreSQL. We still need to install some perl libraries used by the application results located in CPAN repository, using the command cpan and apt-get to install another dependences, and wget to download a compressed file with the files CSS, JavaScript.
 
     sudo apt-get install -y libfile-find-rule-perl sqlite3 libdbd-pg-perl libapache2-mod-perl2
