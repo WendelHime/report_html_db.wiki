@@ -1,4 +1,4 @@
-The script requires a config file that contains filepaths, title page, organism name and colors of the page. You can edit the following [example](report_html_db/report_html_db/example.conf "ALT TEXT") based on your filepaths results.
+The script requires a config file that contains filepaths, title page, organism name and colors of the page. You can edit the following [example](/WendelHime/report_html_db/tree/master/report_html_db/example.conf "ALT TEXT") based on your filepaths results.
 
 ***
 
@@ -35,23 +35,23 @@ Set the prefix name of alienhunter output files<br /><br />
 `alienhunter_output_file=alienhunter`<br /><br />
 
 # reports_global_analyses
-Set **all** directories to be used in Global Analyses reports page (**all** reports should be defined also in [JSON file](report_html_db/report_html_db/example.json "ALT TEXT")).<br />
+Set **all** directories to be used in Global Analyses reports page (**all** reports should be defined also in [JSON file](/WendelHime/report_html_db/tree/master/report_html_db/example.json "ALT TEXT")).<br />
 **At this moment, because of an error, all filepaths should reference a file that can not exists, but must reference a file inside of the directory**<br /><br />
 `reports_global_analyses=/home/wendelhlc/teste_database/upload_xml/output_dir/go_report/go_mapping.html;/home/wendelhlc/teste_database/upload_xml/output_dir/eggnog_report/classes.html;/home/wendelhlc/teste_database/upload_xml/output_dir/kegg_report/classes.html;/home/wendelhlc/teste_database/upload_xml/output_dir/kegg_organism_report/classes.html`<br /><br />
 
 # report_feature_table_submission_dir
 Set genbank reports filepath to be presented in Downloads page<br />
-The link should exist in [JSON file](report_html_db/report_html_db/example.json "ALT TEXT")<br /><br />
+The link should exist in [JSON file](/WendelHime/report_html_db/tree/master/report_html_db/example.json "ALT TEXT")<br /><br />
 `report_feature_table_submission_dir = /home/wendelhlc/teste_database/upload_xml/output_dir/genbank_report`<br /><br />
 
 # report_feature_table_artemis_dir
 Set artemis reports filepath to be presented in Downloads page<br />
-The link should exist in [JSON file](report_html_db/report_html_db/example.json "ALT TEXT")<br /><br />
+The link should exist in [JSON file](/WendelHime/report_html_db/tree/master/report_html_db/example.json "ALT TEXT")<br /><br />
 `report_feature_table_artemis_dir = /home/wendelhlc/teste_database/upload_xml/output_dir/artemis_report`<br /><br />
 
 # report_gff_dir
 Set GFF reports filepath to be presented in Downloads page<br />
-The link should exist in [JSON file](report_html_db/report_html_db/example.json "ALT TEXT")<br /><br />
+The link should exist in [JSON file](/WendelHime/report_html_db/tree/master/report_html_db/example.json "ALT TEXT")<br /><br />
 `report_gff_dir = /home/wendelhlc/teste_database/upload_xml/output_dir/gff3_dir`<br /><br />
 
 # TCDB_file
@@ -63,7 +63,7 @@ Set kegg filepath<br /><br />
 `ko_file= /usr/local/genome/databases/kegg/ko/ko`<br /><br />
 
 # homepage_text_file
-Set the filepath to [JSON file](report_html_db/report_html_db/example.json "ALT TEXT") with the data to be used in page result <br /><br />
+Set the filepath to [JSON file](/WendelHime/report_html_db/tree/master/report_html_db/example.json "ALT TEXT") with the data to be used in page result <br /><br />
 `homepage_text_file = /home/wendelhlc/teste_database/upload_xml/curtobacterium.json`<br /><br />
 
 # homepage_title
@@ -96,4 +96,4 @@ The following parameters can be used to set colors of the page:<br /><br />
 `color_background = "#F8EEE7"`<br />
 `color_footer = "#F4DECB"`<br />
 `color_footer_text = "#333"` <br /><br />
-In [config file example](report_html_db/report_html_db/example.conf "ALT TEXT") exists 10 sets of colors available, you're free to change any of those parameters
+In [config file example](/WendelHime/report_html_db/tree/master/report_html_db/example.conf "ALT TEXT") exists 10 sets of colors available, you're free to change any of those parameters
