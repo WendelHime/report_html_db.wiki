@@ -81,7 +81,9 @@ All content of about page is composed using the keys cited above(in [Help sectio
     "about_4-5-list-1": "Winter, C.E. &amp; Gruber, A. (2013) The <i>Photorhabdus luminescens</i> MN7 genome database, version 1.1: http://www.coccidia.icb.usp.br/PMN."
 ```
 
-As you can see with the example 
+As you can see in JSON example considering the image, the key "about-table-content-n" is used to define panel titles, and next values reference the "n" which is the index of your order, so, the content of the panel should be something like "about_n-m" which "m" is the index inside the panel; finally there is a special tag after the "m" index, as you can see comparing with image, tag "title" apply a class and element h1 to those who use the tag, tag paragraph add content inside a p tag and list is followed by a index number sorting by this index.
+
+
 
 
 
