@@ -2,8 +2,8 @@ This manual documents the component report_html_db.pl of the platform EGene2. Re
 
 The following sections describe how to:<br />
 
+* [Setup](/WendelHime/report_html_db/wiki/Setup)
 * [How to create config files](/WendelHime/report_html_db/wiki/Creating-config-file)
 * [How to create JSON file for Website pages](/WendelHime/report_html_db/wiki/Creating-JSON-file-for-Website-pages)
-* [Questions and Feedback](/WendelHime/report_html_db/wiki/Questions-and-feedback)
 * [Running the script](/WendelHime/report_html_db/wiki/Running)
-* [Setup](/WendelHime/report_html_db/wiki/Setup)
+* [Questions and Feedback](/WendelHime/report_html_db/wiki/Questions-and-feedback)
