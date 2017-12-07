@@ -81,16 +81,38 @@ All content of about page is composed using the keys cited above(in [Help sectio
     "about_4-5-list-1": "Winter, C.E. &amp; Gruber, A. (2013) The <i>Photorhabdus luminescens</i> MN7 genome database, version 1.1: http://www.coccidia.icb.usp.br/PMN."
 ```
 
-As you can see in JSON example considering the image, the key "about-table-content-n" is used to define panel titles, and next values reference the "n" which is the index of your order, so, the content of the panel should be something like "about_n-m" which "m" is the index inside the panel; finally there is a special tag after the "m" index, as you can see comparing with image, tag "title" apply a class and element h1 to those who use the tag, tag paragraph add content inside a p tag and list is followed by a index number sorting by this index.
+As you can see in JSON example considering the image, the key "about-table-content-n" is used to define panel titles, and next values reference the "n" which is the index of your order, so, the content of the panel should be something like "about_n-m" which "m" is the index inside the panel; finally there is a special tag after the "m" index, as you can see comparing with image, tag "title" apply a class and element h1 to those who use the tag, tag paragraph add content inside a p tag and list is followed by a index number sorting by this index. <br /><br />
 
-# Downloads
-Downloads page is constructed autommatically, so there is no keys that you can use.<br /><br />
+# Global analyses
+Global analyses page is composed by panels which you will set here, if you just set in [config file](/WendelHime/report_html_db/wiki/Creating-config-file) the website will'nt have content to show<br /><br />
+
+![](/WendelHime/report_html_db/blob/master/images/global-analyses.png)<br /><br />
+
+**The link value shoud by REQUIRE TO START WITH "/reports/" if you didn't set, will have some problems to access** <br /><br />
+
+```json
+    "global-analyses-panel-1-title": "GO term mapping",
+    "global-analyses-panel-1-1-paragraph": "Table of ontologies",
+    "global-analyses-panel-1-1-link": "/reports/go_report/go_mapping.html",
+    "global-analyses-panel-2-title": "eggNOG",
+    "global-analyses-panel-2-1-paragraph": "Orthology analysis by evolutionary genealogy of genes: Non-supervised Orthologous Groups",
+    "global-analyses-panel-2-1-link": "/reports/eggnog_report/classes.html",
+    "global-analyses-panel-3-title": "KEGG Pathways",
+    "global-analyses-panel-3-1-paragraph": "Enzyme by enzyme report of KEGG results",
+    "global-analyses-panel-3-1-link": "/reports/kegg_report/classes.html",
+    "global-analyses-panel-3-2-paragraph": "Map by map report of KEGG results",
+    "global-analyses-panel-3-2-link": "/reports/kegg_organism_report/html_page/classes.html",
+    "global-analyses-panel-4-title": "Comparative Metabolic Reconstruction",
+    "global-analyses-panel-4-1-paragraph": "<i>P. luminescens</i> MN7 versus <i>P. asymbiotica</i> ATCC43949<br />(in yellow or red, enzymes found only in either MN7 or <i>P. asymbiotica</i>, respectively; in green, those found in both)",
+    "global-analyses-panel-4-1-link": "/reports/MN7_X_Pasym/html_page/classes.html",
+    "global-analyses-panel-4-2-paragraph": "<i>P. luminescens</i> MN7 versus <i>P. luminescens</i> TT01<br />(in yellow or dark blue, enzymes found only in either MN7 or TT01, respectively; in green, those found in both)",
+    "global-analyses-panel-4-2-link": "/reports/MN7_X_TT01/html_page/classes.html"
+```
+<br /><br />
+
+
+# Downloads and Search database
+Downloads and Search Database page are constructed autommatically, so there is no keys that you can use.<br /><br />
 ![](/WendelHime/report_html_db/blob/master/images/downloads.png)<br /><br />
 The content generated in "Annotations" panel have links to access reports from GFF, artemis and genbank results (See more in [creation of config file](/WendelHime/report_html_db/wiki/Creating-config-file) to to set those variables). <br /><br />
 ![](/WendelHime/report_html_db/blob/master/images/files.png)<br /><br />
-
-# Global analyses
-
-
-
-
