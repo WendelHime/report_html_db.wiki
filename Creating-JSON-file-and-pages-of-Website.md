@@ -1,13 +1,13 @@
 The script requires a [JSON (JavaScript Object Notation)](https://www.json.org/) file to be used to feed a [SQLite](https://www.sqlite.org/about.html) database with texts that can be used in Website(more information about the [database](/SQLite_database "ALT TEXT")). You can found an example [here](/WendelHime/report_html_db/tree/master/report_html_db/example.json).<br /><br />
 
-In [example.json](/WendelHime/report_html_db/tree/master/report_html_db/example.json) the content is defined as a paired key-values(something like `{ "key" : "value" }`), where keys respect the following standards sections and values are composed by HTML values that gonna be used in Website:
-* header
-* footer
-* home
-* help
-* about
-* downloads
-* files
+In [example.json](/WendelHime/report_html_db/tree/master/report_html_db/example.json) the content is defined as a paired key-values(something like ```{ "key" : "value" }```), where keys respect the following standards sections and values are composed by HTML values that gonna be used in Website:
+* [header](#header)
+* [footer](#footer)
+* [home](#home)
+* [help](#help)
+* [about](#about)
+* [global analyses](#global-analyses)
+
 <br />
 Header and footer can be used like a layout wrapper, in other words, all pages have header and footer content. Home, Help, About and Downloads are content pages; and finally files tag can be used to define another files to be used in Downloads page. 
 <br /><br />
@@ -19,7 +19,7 @@ Header section is composed by two keys:<br />
 * header-support
 <br /><br />
 ## Example: <br />
-![](https://github.com/WendelHime/report_html_db/blob/master/images/header.png)<br />
+![](/WendelHime/report_html_db/blob/master/images/header.png)<br />
 ```json
 "header-email" : "<strong>Email:</strong> example@example.com",
 "header-support" : "<strong>Support:</strong> +55 (11) 9999-9999"
@@ -28,12 +28,12 @@ Header section is composed by two keys:<br />
 # Footer
 Footer section is composed just by the footer key, you can change HTML value as you want<br /><br />
 ## Example: <br />
-![](https://github.com/WendelHime/report_html_db/blob/master/images/footer1.png)<br /><br />
+![](/WendelHime/report_html_db/blob/master/images/footer1.png)<br /><br />
 ```json
 "footer": "<div class='row'><div class='col-md-6'>The <i>Photorhabdus luminescens</i> MN7 Genome Database<br />v. 1.1 - October 2017<br /> &copy; 2017 C. E. Winter & A. Gruber</div><div class='col-md-6'><a href='http://www.icb.usp.br/~cewinter/nmbl_i.html'>Nematode Molecular Biology Laboratory</a><br /><a href='http://www.icb.usp.br/~bmpsite/'>Department of Parasitology</a>, <a href='https://ww2.icb.usp.br/icb/'>Institute of Biomedial Sciences</a>, <a href='http://www.usp.br/'>USP</a><br /> Av. Prof Lineu Prestes, 1374, São Paulo, SP, Brazil, 05508-000</div></div>"
 ```
 <br /><br />
-![](https://github.com/WendelHime/report_html_db/blob/master/images/footer2.png)<br /><br />
+![](/WendelHime/report_html_db/blob/master/images/footer2.png)<br /><br />
 ```json
 "footer": "© 2017 University of São Paulo | By : Welington Luiz de Araujo"
 ```
@@ -46,7 +46,7 @@ Home section is composed by:<br />
 * home-sub
 <br /><br />
 ## Example: <br />
-![](https://github.com/WendelHime/report_html_db/blob/master/images/home.png)<br />
+![](/WendelHime/report_html_db/blob/master/images/home.png)<br />
 ```json
 "home-title" : "<i>Photorhabdus luminescens</i> MN7 Genome Database",
 "home-value" : "The <i>Photorhabdus luminescens</i> MN7 genome database (PhotoBase) is an integrated resource of genome sequencing and annotation data of the entomopathogenic enterobacterium Photorhabdus luminescens MN7. In addition to sequencing data, PhotoBase provides an organized catalog of functionally annotated predicted protein-coding and RNA genes, in addition to several DNA-based analysis results. The PhotoBase is maintained by the Laboratory of Bioinformatics and Viral Genomics and the Nematode Molecular Biology Lab at the Institute of Biomedical Sciences, University of São Paulo, Brazil.<br>If you use PhotoBase, please cite this page",
@@ -55,9 +55,9 @@ Home section is composed by:<br />
 
 # Help
 Help section is composed by one key `help-questions-feedback` that defines a panel title, but you can add values to this panel following the example:<br /><br />
-![](https://github.com/WendelHime/report_html_db/blob/master/images/help.png)<br /><br />
+![](/WendelHime/report_html_db/blob/master/images/help.png)<br /><br />
 ```json
-"help-questions-feedback": "Questions and feedback",
+    "help-questions-feedback": "Questions and feedback",
     "help-questions-feedback-1-paragraph": "If you have any question or would like to communicate any error, please contact us: ",
     "help-questions-feedback-2-list-1": "Carlos E. Winter - <a href='mailto:cewinter@usp.br'>cewinter@usp.br</a>",
     "help-questions-feedback-2-list-2": "Arthur Gruber - <a href='mailto:argruber@usp.br'>argruber@usp.br</a>"
@@ -68,7 +68,7 @@ There is a little difference about this keys, when you're setting the content of
 # About
 All content of about page is composed using the keys cited above(in [Help section](#help)). See the following example to understand.<br /><br />
 
-![](https://github.com/WendelHime/report_html_db/blob/master/images/about.png)<br /><br />
+![](/WendelHime/report_html_db/blob/master/images/about.png)<br /><br />
 
 
 ```json
@@ -83,6 +83,13 @@ All content of about page is composed using the keys cited above(in [Help sectio
 
 As you can see in JSON example considering the image, the key "about-table-content-n" is used to define panel titles, and next values reference the "n" which is the index of your order, so, the content of the panel should be something like "about_n-m" which "m" is the index inside the panel; finally there is a special tag after the "m" index, as you can see comparing with image, tag "title" apply a class and element h1 to those who use the tag, tag paragraph add content inside a p tag and list is followed by a index number sorting by this index.
 
+# Downloads
+Downloads page is constructed autommatically, so there is no keys that you can use.<br /><br />
+![](/WendelHime/report_html_db/blob/master/images/downloads.png)<br /><br />
+The content generated in "Annotations" panel have links to access reports from GFF, artemis and genbank results (See more in [creation of config file](/WendelHime/report_html_db/wiki/Creating-config-file) to to set those variables). <br /><br />
+![](/WendelHime/report_html_db/blob/master/images/files.png)<br /><br />
+
+# Global analyses
 
 
 
