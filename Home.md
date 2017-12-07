@@ -1,4 +1,4 @@
-This manual documents the component report_html_db.pl of the platform EGene2. Responsible by generation of applications like website and services that allow users access dynamic pages and the possibility to realize a complex query with the database of annotations created as result of execution of pipelines by the platform EGene2 using the component upload_db.pl.<br /><br />
+This manual documents the component report_html_db.pl from platform EGene2. Responsible by generation of applications like website and services that allow users access dynamic pages and the possibility to realize a complex query with the database of annotations created as a result of execution of pipelines by the platform EGene2 using the component upload_db.pl.<br /><br />
 
 The following sections describe how to:<br />
 
