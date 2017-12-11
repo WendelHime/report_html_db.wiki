@@ -4,8 +4,11 @@
 2. Configuration files<br />
 2.1 [Creating config file](/WendelHime/report_html_db/wiki/Creating-config-file)<br />
 2.2 [Creating JSON file for Website pages](/WendelHime/report_html_db/wiki/Creating-JSON-file-for-Website-pages)<br />
-3. [Report_HTML_DB](/WendelHime/report_html_db/wiki/Report_HTML_DB)<br />
-3.1 [Library](/WendelHime/report_html_db/wiki/Library)<br />
+3. [Developers Documentation](/WendelHime/report_html_db/wiki/Developers-Documentation)<br />
+3.1 [Report_HTML_DB](/WendelHime/report_html_db/wiki/Report_HTML_DB)<br />
+3.1.1 [Models](/WendelHime/report_html_db/wiki/Models)
+3.1.2 [Clients](/WendelHime/report_html_db/wiki/Clients)
+3.1.3 [Repositories](/WendelHime/report_html_db/wiki/Repositories)
 3.2 [Services](/WendelHime/report_html_db/wiki/Services)<br />
 3.3 [Website](/WendelHime/report_html_db/wiki/Website)<br />
 4. Deploy<br />
