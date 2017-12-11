@@ -45,3 +45,53 @@ Returns elapsed time in ms from Report_HTML_DB::Models::Services::BaseResponse o
 ### getElapsedMs($self)
 Method used to get elapsed time from request in miliseconds<br />
 Returns elapsed time in ms from Report_HTML_DB::Models::Services::BaseResponse object instance
+
+## Report_HTML_DB::Models::Services::PagedResponse
+This class represents a paginated response, something like, 
+
+> you're running a SQL query, and you've 10000 results
+
+if you return this shit in one shot, you're application section gonna be to busy to receive another request and your website application should send you to hell. So, if you want to do the right thing, separate your response by offsets and limits, in this way, you can process everything faster and in a clean way.
+### Properties:
+ - status_code: String - a status from response
+ - message: String - message from response
+ - elapsed_ms: String - time in miliseconds from request
+ - response: String - a object response
+ - total: String - total number of response objects
+ - offset: String - offset number of responses
+ - page_size: String - page size number
+
+
+### Methods:
+### setResponse($self, $response)
+Method used to set response<br />
+Returns response from Report_HTML_DB::Models::Services::PagedResponse object instance
+
+### getResponse($self)
+Method used to get response<br />
+Returns response from Report_HTML_DB::Models::Services::PagedResponse object instance
+
+### setStatusCode($self, $status_code)
+Method used to set status code<br />
+Returns status code from Report_HTML_DB::Models::Services::PagedResponse object instance
+
+### getStatusCode($self)
+Method used to get status code<br />
+Returns status code from Report_HTML_DB::Models::Services::PagedResponse object instance
+
+### setMessage($self, $message)
+Method used to set message<br />
+Returns message from Report_HTML_DB::Models::Services::PagedResponse object instance
+
+### getMessage($self)
+Method used to get message<br />
+Returns message from Report_HTML_DB::Models::Services::PagedResponse object instance
+
+### setElapsedMs($self, $elapsed_ms)
+Method used to set elapsed miliseconds from request<br />
+Returns elapsed time in ms from Report_HTML_DB::Models::Services::PagedResponse object instance
+
+### getElapsedMs($self)
+Method used to get elapsed time from request in miliseconds<br />
+Returns elapsed time in ms from Report_HTML_DB::Models::Services::PagedResponse object instance
+
