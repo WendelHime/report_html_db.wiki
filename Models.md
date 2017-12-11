@@ -6,7 +6,7 @@ A service application can't have errors when running application, so you have to
 * PagedResponse 
 
 ## Report_HTML_DB::Models::Services::BaseResponse
-This class represents a simple response from Services application, that is, if you're returning a simple object, use this class, if you want a paginated response see [Report_HTML_DB::Models::Services::PageResponse](#PageResponse). <br />
+This class represents a simple response from Services application, that is, if you're returning a simple object, use this class, if you want a paginated response see [Report_HTML_DB::Models::Services::PageResponse](#report_html_dbmodelsservicespagedresponse). <br />
 ### Properties:
  - status_code: String - a status from response
  - message: String - message from response
