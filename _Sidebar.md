@@ -8,6 +8,6 @@
 3.1 Library<br />
 3.2 Services<br />
 3.3 Website<br />
-4. Deploy
-4.1 Apache
-4.2 Docker
+4. Deploy<br />
+4.1 Apache<br />
+4.2 Docker<br />
