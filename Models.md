@@ -95,3 +95,27 @@ Returns elapsed time in ms from Report_HTML_DB::Models::Services::PagedResponse 
 Method used to get elapsed time from request in miliseconds<br />
 Returns elapsed time in ms from Report_HTML_DB::Models::Services::PagedResponse object instance
 
+### setTotal($self, $total)
+Method used to set total number of responses<br />
+Returns total number of responses from Report_HTML_DB::Models::Services::PagedResponse object instance
+
+### getTotal($self)
+Method used to get total number of responses<br />
+Returns total number of responses from Report_HTML_DB::Models::Services::PagedResponse object instance
+
+### setOffset($self, $offset)
+Method used to set number of offsets
+Returns offset number of responses from Report_HTML_DB::Models::Services::PagedResponse object instance
+
+### getOffset($self)
+Method used to get number of offsets
+Returns offset number of responses from Report_HTML_DB::Models::Services::PagedResponse object instance
+
+### setPageSize($self, $page_size)
+Method used to set number of page size
+Returns page size from Report_HTML_DB::Models::Services::PagedResponse object instance
+
+### getPageSize($self)
+Method used to get number of page size
+Returns page size from Report_HTML_DB::Models::Services::PagedResponse object instance
+
