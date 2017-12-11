@@ -119,3 +119,40 @@ Returns page size from Report_HTML_DB::Models::Services::PagedResponse object in
 Method used to get number of page size
 Returns page size from Report_HTML_DB::Models::Services::PagedResponse object instance
 
+# Report_HTML_DB::Models::Application
+This package sets applications objects that can be used to communicate every application related to report_html_db. The following objects compose this package:
+* AlienHunterSearch 
+* Feature
+* NcRNASearch  
+* RBSSearch  
+* Subevidence  
+* TranscriptionalTerminator  
+* TRFSearch  
+* TRNASearch
+
+## Report_HTML_DB::Models::Application::AlienHunterSearch
+This model represents an AlienHunter result
+### Properties:
+- id - ID from object
+- contig - Contig name
+- start - Start of annotation sequence
+- end - End of annotation sequence
+- length - Length of annotation sequence
+- score - Score from alienhunter annoatation
+- threshold - Threshold from alienhunter annotation
+- feature_id - Feature ID from database
+
+### Usage:
+```perl
+my $sourceObject = Report_HTML_DB::Models::Application::AlienHunterSearch->new(
+    id          => 6058946,
+    contig      => "Contig_1",
+    start       => 538351,
+    end         => 545571,
+    length      => "7221",
+    score       => "35.131",
+    threshold   => "18.501",
+    feature_id  => 6057173,
+);
+```
+
