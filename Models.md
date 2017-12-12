@@ -171,14 +171,45 @@ This class will be used like a model responsible of result of features
 ### Usage:
 ```perl
 my $sourceObject = Report_HTML_DB::Models::Application::Feature->new(
-    feature_id => \$rows[\$i][0],
-    uniquename => \$uniquename,
-    name       => \$rows[\$i][1],
-    fstart     => \$rows[\$i][3],
-    fend       => \$rows[\$i][4],
-    type       => \$rows[\$i][5],
+    feature_id => 6060362,
+    uniquename => "3-isopropylmalate dehydratase large subunit ",
+    name       => "Csp_0032",
+    fstart     => 31314,
+    fend       => 32753,
+    type       => "CDS",
+    predictor  => "Glimmer3",
 );
 ```
 
+## Report_HTML_DB::Models::Application::NcRNASearch
+Class used to represent non coding RNA search result
+
+### Properties:
+- id           - Feature ID
+- contig       - Contig name
+- start        - Start position
+- end          - End position
+- evalue       - Evalue from annotation
+- description  - Description annotated
+- target_ID    - Identifier of match
+- target_name  - Target name
+- target_class - Target class
+- target_type  - Target type
+
+### Usage:
+```perl
+my $sourceObject = Report_HTML_DB::Models::Application::NcRNASearch->new(
+    "id": 6058960,
+    "contig": "Contig_1",
+    "description": "transfer-messenger RNA",
+    "start": 95320,
+    "end": 94943,
+    "evalue": "1.4e-39",
+    "target_ID": "RF00023",
+    "target_name": "tmRNA",
+    "target_type": "Gene;",
+    "target_class": "other"
+);
+```
 
 
