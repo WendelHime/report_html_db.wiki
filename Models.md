@@ -9,11 +9,12 @@ This section pretends to define Report_HTML_DB::Models packages, if I don't defi
   - [Report_HTML_DB::Models::Application::NcRNASearch](#report_html_dbmodelsapplicationncrnasearch)
   - [Report_HTML_DB::Models::Application::RBSSearch](#report_html_dbmodelsapplicationrbssearch)
   - [Report_HTML_DB::Models::Application::Subevidence](#report_html_dbmodelsapplicationsubevidence)
+  - [Report_HTML_DB::Models::Application::TranscriptionalTerminator](#report_html_dbmodelsapplicationtranscriptionalterminator)
 
 # Report_HTML_DB::Models::Services
 A service application can't have errors when running application, so you have to "try catch" every request from actions using the models that you want, so, every request, can return two possible responses:
-* BaseResponse
-* PagedResponse 
+* [BaseResponse](#report_html_dbmodelsservicesbaseresponse)
+* [PagedResponse](#report_html_dbmodelsservicespagedresponse)
 
 ## Report_HTML_DB::Models::Services::BaseResponse
 This class represents a simple response from Services application, that is, if you're returning a simple object, use this class, if you want a paginated response see [Report_HTML_DB::Models::Services::PageResponse](#report_html_dbmodelsservicespagedresponse). <br />
@@ -287,7 +288,7 @@ Class used to represent subevidence data
 
 ### Usage:
 ```perl
-my $sourceObject = Report_HTML_DB::Models::Application::RBSSearch->new(
+my $sourceObject = Report_HTML_DB::Models::Application::Subevidence->new(
     id                  => 6059271,
     program             => "annotation_tmhmm.pl",
     program_description => "TMHMM - Transmembrane domains",
@@ -297,6 +298,33 @@ my $sourceObject = Report_HTML_DB::Models::Application::RBSSearch->new(
     number              => "2723",
     is_obsolete         => 0,
     type                => "intervals"
+);
+```
+## Report_HTML_DB::Models::Application::TranscriptionalTerminator
+This class will be used to represent transcriptional terminator results
+
+### Properties:
+
+| Property            | Description                      |
+|:---|:---|
+| feature_id          | Feature ID                       | 
+| contig              | Contig                           |
+| start               | Start position                   | 
+| end                 | End position                     | 
+| confidence          | Confidence score                 | 
+| hairpin_score       | Hairpin score                    | 
+| tail_score          | Tail score                       | 
+
+### Usage:
+```perl
+my $sourceObject = Report_HTML_DB::Models::Application::TranscriptionalTerminator->new(
+    start         => 243,
+    confidence    => "76",
+    contig        => "Contig_1",
+    end           => 276,
+    feature_id    => 6057173,
+    hairpin_score => "-19",
+    tail_score    => "-2.52464"
 );
 ```
 
