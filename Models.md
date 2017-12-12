@@ -7,7 +7,7 @@ This section pretends to define Report_HTML_DB::Models packages, if I don't defi
   - [Report_HTML_DB::Models::Application::AlienHunterSearch](#report_html_dbmodelsapplicationalienhuntersearch)
   - [Report_HTML_DB::Models::Application::Feature](#report_html_dbmodelsapplicationfeature)
   - [Report_HTML_DB::Models::Application::NcRNASearch](#report_html_dbmodelsapplicationncrnasearch)
-
+  - [Report_HTML_DB::Models::Application::RBSSearch](#report_html_dbmodelsapplicationrbssearch)
 
 # Report_HTML_DB::Models::Services
 A service application can't have errors when running application, so you have to "try catch" every request from actions using the models that you want, so, every request, can return two possible responses:
@@ -220,5 +220,32 @@ my $sourceObject = Report_HTML_DB::Models::Application::NcRNASearch->new(
     target_class => "other"
 );
 ```
+## Report_HTML_DB::Models::Application::RBSSearch
+This class will be used to represent ribosomal binding site results
 
+### Properties:
+- feature_id     - Feature ID
+- contig         - Contig name
+- start          - Start position
+- end            - End position
+- site_pattern   - Site pattern
+- old_start      - Old start position
+- old_position   - Old position
+- position_shift - Position shift
+- new_start      - New start position
+
+### Usage:
+```perl
+my $sourceObject = Report_HTML_DB::Models::Application::RBSSearch->new(
+    feature_id     => 6057173,
+    contig         => "Contig_1",
+    start          => 2094,
+    end            => 2098,
+    site_pattern   => "GGTAG",
+    old_start      => "ATG",
+    old_position   => "2048",
+    position_shift => "0"
+    new_start      => "ATG",
+);
+```
 
