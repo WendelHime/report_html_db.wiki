@@ -3,7 +3,7 @@ Clients package represents a communication layer between any application and a R
 * [SearchDBClient](#searchdbclient)
 
 # BlastClient
-This class provide functions that allows a communication with the Service application standarzing the requests of BLAST functions
+This class provide functions that allows a communication with the Service application, standarzing requests of BLAST functions
 
 | Property | Description |
 | :-- | :-- |
@@ -58,4 +58,59 @@ Returns a Report_HTML_DB::Models::Services::BaseResponse
 | blast | blast result as a string |
 
 # SearchDBClient
+This class provide functions that allows a communication with the Service application, standarzing requests for search database actions
 
+| Property | Description |
+| :-- | :-- |
+| rest_endpoint | REST endpoint URL |
+
+## Methods
+### stringifyParameters($parameters)
+Receives a hash reference and stringify them to return like parameters URL<br />
+Return a string with URL parameters
+
+### makeRequest($rest_endpoint, $action, $parameters, $method)
+Create a request<br />
+Return content response
+
+| Parameters | Description |
+| :-- | :-- |
+| rest_endpoint | REST endpoint to Service application |
+| action        | Action to be executed |
+| parameters    | A hash reference of parameters to be stringified |
+| method        | Method to execute request(POST, GET) |
+
+### getPipeline($self)
+Method used to get pipeline ID<br />
+Returns a Report_HTML_DB::Models::Services::BaseResponse with pipeline_id as reponse
+
+### getRibosomalRNAs($self, $pipeline)
+Method used to get ribosomal RNAs from database<br />
+Returns a Report_HTML_DB::Models::Services::BaseResponse with an array with ribosomal RNAs from database
+
+| Parameters | Description |
+| :-- | :-- |
+| pipeline | Pipeline ID |
+
+### getrRNASearch($self, $parameters)
+Method used to request a search for rRNA<br />
+Returns a Report_HTML_DB::Models::Services::PagedResponse with array of feature IDs of rRNA results
+The next table, illustrates keys and descriptions that compose the hash reference $parameters
+| Key      | Descriptions         |
+| :--      |  :--                 |
+| pipeline | Pipeline ID          |
+| pageSize | Quantity of elements |
+| offset   | Offset of search     |
+| type     | Type of rRNA         |
+| contig   | Contig ID            |
+
+### getFeatureID($self, $uniquename)
+Method used to request feature ID by uniquename<br />
+Returns a Report_HTML_DB::Models::Services::BaseResponse with feature ID in response
+
+| Parameters | Description |
+| :-- | :-- |
+| uniquename | Uniquename from feature |
+
+### getGene($self, $pipeline, $geneID, $geneDescription, $noDescription, $individually, $featureId, $pageSize,      $offset, $contig)
+Method used to get Gene
