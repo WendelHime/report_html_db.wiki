@@ -96,13 +96,14 @@ Returns a Report_HTML_DB::Models::Services::BaseResponse with an array with ribo
 Method used to request a search for rRNA<br />
 Returns a Report_HTML_DB::Models::Services::PagedResponse with array of feature IDs of rRNA results
 The next table, illustrates keys and descriptions that compose the hash reference $parameters
-| Key      | Descriptions         |
-| :--      |  :--                 |
-| pipeline | Pipeline ID          |
+
+| Key | Descriptions |
+| :-- | :-- |
+| pipeline | Pipeline ID |
 | pageSize | Quantity of elements |
-| offset   | Offset of search     |
-| type     | Type of rRNA         |
-| contig   | Contig ID            |
+| offset   | Offset of search |
+| type     | Type of rRNA |
+| contig   | Contig ID |
 
 ### getFeatureID($self, $uniquename)
 Method used to request feature ID by uniquename<br />
