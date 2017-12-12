@@ -1,4 +1,4 @@
-This section pretends to define Report_HTML_DB::Models packages, if I don't define models, developers which don't know how to read perl code gonna have some problems. I this section we will list:
+This section pretends to define Report_HTML_DB::Models packages, if I don't define models, developers which don't know how to read perl code gonna have some problems. All models have the should be an **transfer object**, this section list:
 
 * [Report_HTML_DB::Models::Services](#report_html_dbmodelsservices)
   - [Report_HTML_DB::Models::Services::BaseResponse](#report_html_dbmodelsservicesbaseresponse)
