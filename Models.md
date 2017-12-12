@@ -11,6 +11,7 @@ This section pretends to define Report_HTML_DB::Models packages, if I don't defi
   - [Report_HTML_DB::Models::Application::Subevidence](#report_html_dbmodelsapplicationsubevidence)
   - [Report_HTML_DB::Models::Application::TranscriptionalTerminator](#report_html_dbmodelsapplicationtranscriptionalterminator)
   - [Report_HTML_DB::Models::Application::TRFSearch](#report_html_dbmodelsapplicationtrfsearch)
+  - [Report_HTML_DB::Models::Application::TRNASearch](#report_html_dbmodelsapplicationtrnasearch)
 
 # Report_HTML_DB::Models::Services
 A service application can't have errors when running application, so you have to "try catch" every request from actions using the models that you want, so, every request, can return two possible responses:
@@ -139,14 +140,14 @@ Returns page size from Report_HTML_DB::Models::Services::PagedResponse object in
 # Report_HTML_DB::Models::Application
 This package sets applications objects that can be used to communicate every application related to report_html_db. The following objects compose this package:
 
-* AlienHunterSearch 
-* Feature
-* NcRNASearch  
-* RBSSearch  
-* Subevidence  
-* TranscriptionalTerminator  
-* TRFSearch  
-* TRNASearch
+- [AlienHunterSearch](#report_html_dbmodelsapplicationalienhuntersearch)
+- [Feature](#report_html_dbmodelsapplicationfeature)
+- [NcRNASearch](#report_html_dbmodelsapplicationncrnasearch)
+- [RBSSearch](#report_html_dbmodelsapplicationrbssearch)
+- [Subevidence](#report_html_dbmodelsapplicationsubevidence)
+- [TranscriptionalTerminator](#report_html_dbmodelsapplicationtranscriptionalterminator)
+- [TRFSearch](#report_html_dbmodelsapplicationtrfsearch)
+- [TRNASearch](#report_html_dbmodelsapplicationtrnasearch)
 
 ## Report_HTML_DB::Models::Application::AlienHunterSearch
 This model represents an AlienHunter result
@@ -354,5 +355,25 @@ my $sourceObject = Report_HTML_DB::Models::Application::TRFSearch->new(
     feature_id  => 6057173,
     sequence    => "GCGCCT",
     copy_number => "2.8"
+);
+```
+## Report_HTML_DB::Models::Application::TRNASearch
+This class will be used like a model responsible of results from tRNA annotations
+
+### Properties:
+| Property            | Description                      |
+|:---|:---|
+| id                  | Feature ID                       | 
+| codon               | Codon                            |
+| amino_acid          | Amino acid                       | 
+| sequence            | Sequence                         | 
+
+### Usage:
+```perl
+my $sourceObject = Report_HTML_DB::Models::Application::TRFSearch->new(
+    codon      => "CTG",
+    sequence   => "TGGGGTATGGTGTAATTGGCAACACAGCGGTTTCTGGTACCGTCGtTCTTGGTTCGAGTCCAGGTACCCCAG",
+    amino_acid => "Gln",
+    id         => 6058916
 );
 ```
