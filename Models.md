@@ -17,10 +17,12 @@ A service application can't have errors when running application, so you have to
 ## Report_HTML_DB::Models::Services::BaseResponse
 This class represents a simple response from Services application, that is, if you're returning a simple object, use this class, if you want a paginated response see [Report_HTML_DB::Models::Services::PageResponse](#report_html_dbmodelsservicespagedresponse). <br />
 ### Properties:
- - status_code: String - a status from response
- - message: String - message from response
- - elapsed_ms: String - time in miliseconds from request
- - response: String - a object response
+| Property   | Description                      |
+|------------|----------------------------------|
+| status_code| a status from response           |
+| message    | message from response            |
+| elapsed_ms | time in miliseconds from request |
+| response   | a object response                |
 
 ### Methods:
 ### setResponse($self, $response)
@@ -62,13 +64,16 @@ This class represents a paginated response, something like,
 
 if you return this shit in one shot, you're application section gonna be to busy to receive another request and your website application should send you to hell. So, if you want to do the right thing, separate your response by offsets and limits, in this way, you can process everything faster and in a clean way.
 ### Properties:
- - status_code: String - a status from response
- - message: String - message from response
- - elapsed_ms: String - time in miliseconds from request
- - response: String - a object response
- - total: String - total number of response objects
- - offset: String - offset number of responses
- - page_size: String - page size number
+
+| Property   | Description                      |
+|------------|----------------------------------|
+| status_code| a status from response           |
+| message    | message from response            |
+| elapsed_ms | time in miliseconds from request |
+| response   | a object response                |
+| total      | total number of response objects |
+| offset     | offset number of responses       |
+| page_size  | page size number                 |
 
 
 ### Methods:
@@ -130,6 +135,7 @@ Returns page size from Report_HTML_DB::Models::Services::PagedResponse object in
 
 # Report_HTML_DB::Models::Application
 This package sets applications objects that can be used to communicate every application related to report_html_db. The following objects compose this package:
+
 * AlienHunterSearch 
 * Feature
 * NcRNASearch  
@@ -142,14 +148,17 @@ This package sets applications objects that can be used to communicate every app
 ## Report_HTML_DB::Models::Application::AlienHunterSearch
 This model represents an AlienHunter result
 ### Properties:
-- id - ID from object
-- contig - Contig name
-- start - Start of annotation sequence
-- end - End of annotation sequence
-- length - Length of annotation sequence
-- score - Score from alienhunter annoatation
-- threshold - Threshold from alienhunter annotation
-- feature_id - Feature ID from database
+
+| Property   | Description                           |
+|------------|---------------------------------------|
+| id         | ID from object                        |
+| contig     | Contig name                           |
+| start      | Start of annotation sequence          |
+| end        | End of annotation sequence            |
+| length     | Length of annotation sequence         |
+| score      | Score from alienhunter annoatation    |
+| threshold  | Threshold from alienhunter annotation |
+| feature_id | Feature ID from database              |
 
 ### Usage:
 ```perl
@@ -169,13 +178,16 @@ my $sourceObject = Report_HTML_DB::Models::Application::AlienHunterSearch->new(
 This class will be used like a model responsible of result of features
 
 ### Properties:
-- feature_id - Feature ID from database
-- name - contig name
-- uniquename - feature name
-- fstart - Start of annotated sequence
-- fend - End of annotated sequence
-- type - Type of the feature(CDS, rrna_prediction, trna)
-- predictor - Predictor name(Glimmer, etc.)
+
+| Property   | Description                                     |
+|------------|-------------------------------------------------|
+| feature_id | Feature ID from database                        |
+| name       | contig name                                     |
+| uniquename | feature name                                    |
+| fstart     | Start of annotated sequence                     |
+| fend       | End of annotated sequence                       |
+| type       | Type of the feature(CDS, rrna_prediction, trna) |
+| predictor  | Predictor name(Glimmer, etc.)                   |
 
 ### Usage:
 ```perl
@@ -194,16 +206,19 @@ my $sourceObject = Report_HTML_DB::Models::Application::Feature->new(
 Class used to represent non coding RNA search result
 
 ### Properties:
-- id           - Feature ID
-- contig       - Contig name
-- start        - Start position
-- end          - End position
-- evalue       - Evalue from annotation
-- description  - Description annotated
-- target_ID    - Identifier of match
-- target_name  - Target name
-- target_class - Target class
-- target_type  - Target type
+
+| Property    | Description                      |
+|-------------|----------------------------------|
+| id          |  Feature ID                      |
+| contig      |  Contig name                     |
+| start       |  Start position                  |
+| end         |  End position                    |
+| evalue      |  Evalue from annotation          |
+| description |  Description annotated           |
+| target_ID   |  Identifier of match             |
+| target_name |  Target name                     |
+| target_class|  Target class                    |
+| target_type |  Target type                     |
 
 ### Usage:
 ```perl
@@ -224,15 +239,18 @@ my $sourceObject = Report_HTML_DB::Models::Application::NcRNASearch->new(
 This class will be used to represent ribosomal binding site results
 
 ### Properties:
-- feature_id     - Feature ID
-- contig         - Contig name
-- start          - Start position
-- end            - End position
-- site_pattern   - Site pattern
-- old_start      - Old start position
-- old_position   - Old position
-- position_shift - Position shift
-- new_start      - New start position
+
+| Property       | Description                      |
+|----------------|----------------------------------|
+| feature_id     | Feature ID                       |
+| contig         | Contig name                      |
+| start          | Start position                   |
+| end            | End position                     |
+| site_pattern   | Site pattern                     |
+| old_start      | Old start position               |
+| old_position   | Old position                     |
+| position_shift | Position shift                   |
+| new_start      | New start position               |
 
 ### Usage:
 ```perl
@@ -246,6 +264,38 @@ my $sourceObject = Report_HTML_DB::Models::Application::RBSSearch->new(
     old_position   => "2048",
     position_shift => "0"
     new_start      => "ATG",
+);
+```
+
+## Report_HTML_DB::Models::Application::Subevidence
+Class used to represent subevidence data 
+
+### Properties:
+
+| Property            | Description                      |
+|---------------------|----------------------------------|
+| id                  | Feature ID                       | 
+| program             | Component name                   | 
+| program_description | Component description            | 
+| start               | Start position                   | 
+| end                 | End position                     | 
+| strand              | Strand                           | 
+| number              | Feature number                   | 
+| is_obsolete         | Is obsolete?                     | 
+| type                | Type                             | 
+
+### Usage:
+```perl
+my $sourceObject = Report_HTML_DB::Models::Application::RBSSearch->new(
+    id                  => 6059271,
+    program             => "annotation_tmhmm.pl",
+    program_description => "TMHMM - Transmembrane domains",
+    start               => 0,
+    end                 => 692,
+    strand              => 0,
+    number              => "2723",
+    is_obsolete         => 0,
+    type                => "intervals"
 );
 ```
 
