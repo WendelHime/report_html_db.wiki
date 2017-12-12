@@ -156,3 +156,29 @@ my $sourceObject = Report_HTML_DB::Models::Application::AlienHunterSearch->new(
 );
 ```
 
+## Report_HTML_DB::Models::Application::Feature
+This class will be used like a model responsible of result of features
+
+### Properties:
+- feature_id - Feature ID from database
+- name - contig name
+- uniquename - feature name
+- fstart - Start of annotated sequence
+- fend - End of annotated sequence
+- type - Type of the feature(CDS, rrna_prediction, trna)
+- predictor - Predictor name(Glimmer, etc.)
+
+### Usage:
+```perl
+my $sourceObject = Report_HTML_DB::Models::Application::Feature->new(
+    feature_id => \$rows[\$i][0],
+    uniquename => \$uniquename,
+    name       => \$rows[\$i][1],
+    fstart     => \$rows[\$i][3],
+    fend       => \$rows[\$i][4],
+    type       => \$rows[\$i][5],
+);
+```
+
+
+
