@@ -10,6 +10,7 @@ This section pretends to define Report_HTML_DB::Models packages, if I don't defi
   - [Report_HTML_DB::Models::Application::RBSSearch](#report_html_dbmodelsapplicationrbssearch)
   - [Report_HTML_DB::Models::Application::Subevidence](#report_html_dbmodelsapplicationsubevidence)
   - [Report_HTML_DB::Models::Application::TranscriptionalTerminator](#report_html_dbmodelsapplicationtranscriptionalterminator)
+  - [Report_HTML_DB::Models::Application::TRFSearch](#report_html_dbmodelsapplicationtrfsearch)
 
 # Report_HTML_DB::Models::Services
 A service application can't have errors when running application, so you have to "try catch" every request from actions using the models that you want, so, every request, can return two possible responses:
@@ -328,3 +329,30 @@ my $sourceObject = Report_HTML_DB::Models::Application::TranscriptionalTerminato
 );
 ```
 
+## Report_HTML_DB::Models::Application::TRFSearch
+This class will be used like a model responsible of results from tandem repeats annotation
+
+### Properties:
+
+| Property            | Description                      |
+|:---|:---|
+| feature_id           | Feature ID                       | 
+| contig               | Contig                           |
+| start                | Start position                   | 
+| end                  | End position                     | 
+| length               | Sequence length                  | 
+| sequence             | Sequence                         | 
+| copy_number          | Copy number                      | 
+
+### Usage:
+```perl
+my $sourceObject = Report_HTML_DB::Models::Application::TRFSearch->new(
+    contig      => "Contig_1",
+    end         => 1827,
+    length      => "6",
+    start       => 1811,
+    feature_id  => 6057173,
+    sequence    => "GCGCCT",
+    copy_number => "2.8"
+);
+```
