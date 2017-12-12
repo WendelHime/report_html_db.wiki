@@ -199,16 +199,16 @@ Class used to represent non coding RNA search result
 ### Usage:
 ```perl
 my $sourceObject = Report_HTML_DB::Models::Application::NcRNASearch->new(
-    "id": 6058960,
-    "contig": "Contig_1",
-    "description": "transfer-messenger RNA",
-    "start": 95320,
-    "end": 94943,
-    "evalue": "1.4e-39",
-    "target_ID": "RF00023",
-    "target_name": "tmRNA",
-    "target_type": "Gene;",
-    "target_class": "other"
+    id           => 6058960,
+    contig       => "Contig_1",
+    description  => "transfer-messenger RNA",
+    start        => 95320,
+    end          => 94943,
+    evalue       => "1.4e-39",
+    target_ID    => "RF00023",
+    target_name  => "tmRNA",
+    target_type  => "Gene;",
+    target_class => "other"
 );
 ```
 
