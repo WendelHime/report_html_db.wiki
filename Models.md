@@ -8,6 +8,7 @@ This section pretends to define Report_HTML_DB::Models packages, if I don't defi
   - [Report_HTML_DB::Models::Application::Feature](#report_html_dbmodelsapplicationfeature)
   - [Report_HTML_DB::Models::Application::NcRNASearch](#report_html_dbmodelsapplicationncrnasearch)
   - [Report_HTML_DB::Models::Application::RBSSearch](#report_html_dbmodelsapplicationrbssearch)
+  - [Report_HTML_DB::Models::Application::Subevidence](#report_html_dbmodelsapplicationsubevidence)
 
 # Report_HTML_DB::Models::Services
 A service application can't have errors when running application, so you have to "try catch" every request from actions using the models that you want, so, every request, can return two possible responses:
