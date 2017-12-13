@@ -82,11 +82,11 @@ Return content response
 
 ### getPipeline($self)
 Method used to get pipeline ID<br />
-Returns a Report_HTML_DB::Models::Services::BaseResponse with pipeline_id as reponse
+Returns a Report_HTML_DB::Models::Services::BaseResponse with pipeline_id as response
 
 ### getRibosomalRNAs($self, $pipeline)
 Method used to get ribosomal RNAs from database<br />
-Returns a Report_HTML_DB::Models::Services::BaseResponse with an array with ribosomal RNAs from database
+Returns a Report_HTML_DB::Models::Services::BaseResponse with a list of [Report_HTML_DB::Models::Application::RBSSearch](/WendelHime/report_html_db/wiki/Models#report_html_dbmodelsapplicationrbssearch) response.
 
 | Parameters | Description |
 | :-- | :-- |
@@ -94,7 +94,7 @@ Returns a Report_HTML_DB::Models::Services::BaseResponse with an array with ribo
 
 ### getrRNASearch($self, $parameters)
 Method used to request a search for rRNA<br />
-Returns a Report_HTML_DB::Models::Services::PagedResponse with array of feature IDs of rRNA results
+Returns a Report_HTML_DB::Models::Services::PagedResponse with array of feature IDs of rRNA results as response
 The next table, illustrates keys and descriptions that compose the hash reference $parameters
 
 | Key | Descriptions |
@@ -107,11 +107,65 @@ The next table, illustrates keys and descriptions that compose the hash referenc
 
 ### getFeatureID($self, $uniquename)
 Method used to request feature ID by uniquename<br />
-Returns a Report_HTML_DB::Models::Services::BaseResponse with feature ID in response
+Returns a Report_HTML_DB::Models::Services::BaseResponse with feature ID as response
 
 | Parameters | Description |
 | :-- | :-- |
 | uniquename | Uniquename from feature |
 
 ### getGene($self, $pipeline, $geneID, $geneDescription, $noDescription, $individually, $featureId, $pageSize,      $offset, $contig)
-Method used to get Gene
+Method used to get Genes<br />
+Returns a Report_HTML_DB::Models::Services::PagedResponse with a list of [Report_HTML_DB::Models::Application::Feature](/WendelHime/report_html_db/wiki/Models#report_html_dbmodelsapplicationfeature) as response
+
+| Parameters | Description |
+| :-- | :-- |
+| pipeline | Pipeline ID |
+| geneID | Search by genes with this locus tag |
+| geneDescription | Search by genes with this description |
+| noDescription | Search by genes which don't contain this description |
+| individually | Match all terms, positive values can be "on", 1; set 0 if you don't want |
+| featureId | Search by a list of genes with those feature ID; Should be a string with feature IDs separated by spaces |
+| pageSize | Quantity of elements |
+| offset   | Offset of search |
+
+### getGeneBasics($self, $id, $pipeline)
+Method used to return basic data of genes from database: the beginning position from sequence, final position from the sequence, type, name<br />
+Returns a Report_HTML_DB::Models::Services::BaseResponse with a list of [Report_HTML_DB::Models::Application::Feature](/WendelHime/report_html_db/wiki/Models#report_html_dbmodelsapplicationfeature) as response. 
+
+| Parameters | Description |
+| :-- | :-- |
+| id | Feature ID |
+| pipeline | Pipeline ID |
+
+
+### getSubsequence($self, $type, $contig, $sequenceName, $start, $end, $pipeline)
+Method used to get subsequence stretch of gene<br />
+Returns a Report_HTML_DB::Models::Services::BaseResponse with a subsequence string as response
+
+| Parameters | Description |
+| :-- | :-- |
+| type | Type of sequence (CDS, or anything else) |
+| contig | Contig's name, if you're using a type of sequence different of "CDS", contig's name is required |
+| sequenceName | Sequence's name, if you're using a type of sequence equal "CDS", sequence's name is required |
+| start | Start position |
+| end | End position |
+| pipeline | Pipeline ID |
+
+### getSubevidences($self, $feature, $pipeline)
+Method used to get subevidences by feature ID and pipeline ID<br />
+Returns a Report_HTML_DB::Models::Services::BaseResponse with a list of [Report_HTML_DB::Models::Application::Subevidence](/WendelHime/report_html_db/wiki/Models#report_html_dbmodelsapplicationsubevidence) as response
+
+| Parameters | Description |
+| :-- | :-- |
+| feature | Feature ID |
+| pipeline | Pipeline ID |
+
+### getAnalysesCDS($self, $parameters)
+Method used to realize search of analyses of protein-coding genes
+Returns a Report_HTML_DB::Models::Services::PagedResponse with a list of feature IDs as response
+
+| Parameters | Description |
+| :-- | :-- |
+| | |
+| | |
+| | |
