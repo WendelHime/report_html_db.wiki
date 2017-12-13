@@ -95,7 +95,7 @@ Returns a Report_HTML_DB::Models::Services::BaseResponse with a list of [Report_
 ### getrRNASearch($self, $parameters)
 Method used to request a search for rRNA<br />
 Returns a Report_HTML_DB::Models::Services::PagedResponse with array of feature IDs of rRNA results as response
-The next table, illustrates keys and descriptions that compose the hash reference $parameters
+The next table, illustrates keys and descriptions which compose the hash reference $parameters
 
 | Key | Descriptions |
 | :-- | :-- |
@@ -161,11 +161,167 @@ Returns a Report_HTML_DB::Models::Services::BaseResponse with a list of [Report_
 | pipeline | Pipeline ID |
 
 ### getAnalysesCDS($self, $parameters)
-Method used to realize search of analyses of protein-coding genes
-Returns a Report_HTML_DB::Models::Services::PagedResponse with a list of feature IDs as response
+Method used to realize search of analyses of protein-coding genes<br />
+Returns a Report_HTML_DB::Models::Services::PagedResponse with a list of feature IDs as response<br />
+The following table list key-value hash table parameters:
 
-| Parameters | Description |
+| Key | Description |
 | :-- | :-- |
-| | |
-| | |
-| | |
+| pipeline | Scalar variable with pipeline ID |
+| contig | Scalar variable with feature ID from contig |
+| geneDesc | Scalar variable which realize search by all CDS with this description |
+| noDesc | Scalar variable which realize search by all CDS that doesn’t have this description |
+| individually | Scalar variable which make all terms from geneDesc and noDesc match  |
+| noGO | Scalar variable, if you don’t want to have results related to GO annotation |
+| goID | Scalar variable with GO Identifier  |
+| goDesc | Scalar variable with GO Description  |
+| noTC | Scalar variable, if you don’t want to have results related to TCDB annotation  |
+| tcdbID | Scalar variable with TCDB ID  |
+| tcdbFam | Scalar variable with TCDB Family |
+| tcdbSubclass | Scalar variable with TCDB subclass  |
+| tcdbClass | Scalar variable with TCDB class  |
+| tcdbDesc | Scalar variable with TCDB description  |
+| noBlast | Scalar variable, if you don’t want to have results related to BLAST annotations  |
+| blastID | Scalar variable with BLAST identifier  |
+| blastDesc | Scalar variable with BLAST description  |
+| noRps | Scalar variable, if you don’t want to have results related to RPS-BLAST annotations  |
+| rpsID | Scalar variable with RPS-BLAST Identifier  |
+| rpsDesc | Scalar variable with RPS-BLAST Description  |
+| noKEGG | Scalar variable, if you don’t want to have results related to KEGG annotations  |
+| koID | Scalar variable with KEGG Identifier  |
+| keggPath | Scalar variable with KEGG Pathway |
+| keggDesc | Scalar variable with KEGG description  |
+| noOrth | Scalar variable, if you don’t want to see results related to orthology annotations.  |
+| orthID | Scalar variable with orthology Identifier  |
+| orthDesc | Scalar variable with orthology description  |
+| noIP | Scalar variable, if you don’t want to see results related to InterProScan annotations.  |
+| interproID | Scalar variable with InterProScan identifier  |
+| interproDesc | Scalar variable with InterProScan description  |
+| noTMHMM | Scalar variable, if you don’t want results related to TMHMM annotations.  |
+| TMHMMdom | Scalar variable with number of transmembrane domains  |
+| tmhmmQuant | Scalar variable which auxiliate search of TMHMMdom, if you want exatly value: “exact”, less: “orLess”, more: “orMore”, or none: "none" |
+| noDGPI | Scalar variable, if you don’t want results related to DGPI annotations.  |
+| cleavageSiteDGPI | Scalar variable with cleavage site from DGPI  |
+| scoreDGPI | Scalar variable with score from DGPI  |
+| cleavageQuant | Scalar variable which auxiliate search of cleavageSiteDGPI, if you want exatly value: “exact”, less: “orLess”, more: “orMore”, or none: "none"  |
+| scoreQuant | Scalar variable which auxiliate search of scoreDGPI, if you want exatly value: “exact”, less: “orLess”, more: “orMore”, or none: "none"  |
+| noPreDGPI | Scalar variable, if you don’t want results related to PreDGPI annotations.  |
+| namePreDGPI | Scalar variable with name of PreDGPI  |
+| positionPreDGPI | Scalar variable with position from PreDGPI  |
+| positionQuantPreDGPI | Scalar variable which auxiliate search of positionPreDGPI, if you want exatly value: “exact”, less: “orLess”, more: “orMore”, or none: "none"  |
+| specificityPreDGPI | Scalar variable specifity from PreDGPI  |
+| specificityQuantPreDGPI | Scalar variable which auxiliate search of specificityPreDGPI, if you want exatly value: “exact”, less: “orLess”, more: “orMore”, or none: "none"  |
+| sequencePreDGPI | Scalar variable with sequence to compare with PreDGPI annotations  |
+| noBigGPI | Scalar variable, if you don’t want results related to BiGPI annotations.  |
+| pvalueBigpi | Scalar variable value from BiGPI  |
+| pvalueQuantBigpi | Scalar variable which auxiliate search of quantity BiGPI, if you want exatly value: “exact”, less: “orLess”, more: “orMore”, or none: "none"  |
+| positionBigpi | Scalar variable value with the position of BiGPI annotation  |
+| positionQuantBigpi | Scalar variable which auxiliate search of position BiGPI, if you want exatly value: “exact”, less: “orLess”, more: “orMore”, or none: "none"  |
+| noPhobius | Scalar variable, if you don’t want results related to Phobius annotations.  |
+| TMdom | Scalar vairable, quantity of transmembrane domains  |
+| tmQuant | Scalar variable which auxiliate search of parameter TMdom, if you want exatly value: “exact”, less: “orLess”, more: “orMore”, or none: "none"  |
+| sigP | Scalar variable if you want the phobius with result with signal peptide. If you don’t care: “sigPwhatever”, if you want: “sigPyes”, if you don’t want: “sigPno”  |
+| pageSize | Scalar variable with the page size |
+| offset | Scalar variable with the offset |
+
+### getTRNA($self, $parameters)
+Method used to get a list of tRNA annotated<br />
+Return a Report_HTML_DB::Models::Services::PagedResponse with a list of Report_HTML_DB::Models::Application::TRNASearch as response <br />
+The following table list key-value hash table parameters:
+
+| Key | Description |
+| :-- | :-- |
+| pipeline | Scalar variable with pipeline ID |
+| pageSize | Scalar variable with the page size |
+| offset | Scalar variable with the offset |
+| contig | Scalar variable with feature ID from contig |
+| tRNAaa | Scalar variable to search tRNA by amino acid |
+| tRNAcd | Scalar variable to search tRNA by codon |
+
+### getTandemRepeats($self, $parameters)
+Method used to get a list of tandem repeats annotated by annotation_trf.pl<br />
+Return a Report_HTML_DB::Models::Services::PagedResponse with a list of Report_HTML_DB::Models::Application::TRFSearch as response<br />
+The following table list key-value hash table parameters:
+
+| Key | Description |
+| :-- | :-- |
+| pipeline | Scalar variable with pipeline ID |
+| pageSize | Scalar variable with the page size |
+| offset | Scalar variable with the offset |
+| contig | Scalar variable with feature ID from contig |
+| TRFrepSeq | Scalar variable with sequence in repetition unit |
+| TRFrepSize | Scalar variable with repetition units of bases |
+| TRFsize | Scalar variable which auxiliate search of repetition units of bases, if you want exatly value: “exact”, less: “orLess”, more: “orMore”, or none: "none" |
+| TRFrepNumMin | Scalar variable with occurrences in this min value |
+| TRFrepNumMax | Scalar variable with occurrences in this max value |
+
+### getncRNA($self, $parameters)
+Execute a GET request, asking for non coding RNAs<br />
+Return a Report_HTML_DB::Models::Services::PagedResponse with a list of Report_HTML_DB::Models::Application::NcRNASearch as response </br>
+The next table, illustrates keys and descriptions which compose the hash reference $parameters
+
+| Key | Description |
+| :-- | :-- |
+| pipeline | Scalar variable with pipeline ID |
+| pageSize | Scalar variable with the page size |
+| offset | Scalar variable with the offset |
+| contig | Scalar variable with feature ID from contig |
+| ncRNAtargetID | Scalar variable with target ID from RFAM |
+| ncRNAevalue | Scalar variable with evalue from result |
+| ncRNAevM | Scalar variable which auxiliate search with evalue result, if you want exatly value: “exact”, less: “orLess”, more: “orMore”, or none: "none"  |
+| ncRNAtargetName | Scalar variable with target name |
+| ncRNAtargetClass | Scalar variable with target class |
+| ncRNAtargetType | Scalar variable with target type |
+| ncRNAtargetDesc | Scalar variable with target description |
+
+### getTranscriptionalTerminator($self, $parameters)
+Execute a GET request, asking by transcriptional terminators annotations<br />
+Return a Report_HTML_DB::Models::Services::PagedResponse with Report_HTML_DB::Models::Application::TranscriptionalTerminator as response<br />
+The next table, illustrates keys and descriptions which compose the hash reference $parameters
+
+| Key | Description |
+| :-- | :-- |
+| pipeline | Scalar variable with pipeline ID |
+| pageSize | Scalar variable with the page size |
+| offset | Scalar variable with the offset |
+| contig | Scalar variable with feature ID from contig |
+| TTconf | Scalar variable with transcriptional termintators with confidence score |
+| TTconfM | Scalar variable which auxiliate search with confidence score result, if you want exatly value: “exact”, less: “orLess”, more: “orMore”, or none: "none" |
+| TThp | Scalar variable with transcriptional terminators with hairpin score |
+| TThpM | Scalar variable which auxiliate search with hairpin score result, if you want exatly value: “exact”, less: “orLess”, more: “orMore”, or none: "none" |
+| TTtail | Scalar variable with transcriptional terminators with tail score |
+| TTtailM | Scalar variable which auxiliate search with tail score result, if you want exatly value: “exact”, less: “orLess”, more: “orMore”, or none: "none" |
+
+### getRBSSearch($self, $parameters)
+Execute a GET request, asking by ribosomal binding sites annotation<br />
+Return a Report_HTML_DB::Models::Services::PagedResponse with a list of Report_HTML_DB::Models::Application::RBSSearch as response.<br />
+The next table, illustrates keys and descriptions which compose the hash reference $parameters
+
+| Key | Description |
+| :-- | :-- |
+| pipeline | Scalar variable with pipeline ID |
+| pageSize | Scalar variable with the page size |
+| offset | Scalar variable with the offset |
+| contig | Scalar variable with feature ID from contig |
+| RBSpattern | Scalar variable with a sequence pattern |
+| RBSshift | Scalar variable with "on" for true value or 0 for false, represents a search for all ribosomal binding site predictions that recommend a shift in start codon position |
+| RBSshiftM | Scalar variable with option values, if you want upstream, value should be "neg"; if you want downstream, value should be "pos"; if you want either, value should be "both"
+| RBSnewcodon | Scalar variable with "on" for true value or 0 for false, represents a search for all ribosomal binding site predictions that recommend a change of start codon |
+
+### getAlienHunter($self, $parameters)
+Execute a GET request, asking by horizontal transferences annotations<br />
+Return a Report_HTML_DB::Models::Services::PagedResponse with a list of Report_HTML_DB::Models::Application::AlienHunterSearch as response<br />
+The next table, illustrates keys and descriptions which compose the hash reference $parameters
+
+| Key | Description |
+| :-- | :-- |
+| pipeline | Scalar variable with pipeline ID |
+| pageSize | Scalar variable with the page size |
+| offset | Scalar variable with the offset |
+| contig | Scalar variable with feature ID from contig |
+| AHlen | Scalar variable with length of regions predicted |
+| AHlenM | Scalar variable which auxiliate search with length of regions predicted result, if you want exatly value: “exact”, less: “orLess”, more: “orMore”, or none: "none" |
+| AHscore | Scalar variable with value to get regions of score |
+| AHscM | Scalar variable which auxiliate search with regions of score result, if you want exatly value: “exact”, less: “orLess”, more: “orMore”, or none: "none" |
+| AHthr | Scalar variable with value to get regions of threshold |
+| AHthrM | Scalar variable which auxiliate search with regions of treshold result, if you want exatly value: “exact”, less: “orLess”, more: “orMore”, or none: "none" |
