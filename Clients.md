@@ -325,3 +325,28 @@ The next table, illustrates keys and descriptions which compose the hash referen
 | AHscM | Scalar variable which auxiliate search with regions of score result, if you want exatly value: “exact”, less: “orLess”, more: “orMore”, or none: "none" |
 | AHthr | Scalar variable with value to get regions of threshold |
 | AHthrM | Scalar variable which auxiliate search with regions of treshold result, if you want exatly value: “exact”, less: “orLess”, more: “orMore”, or none: "none" |
+
+### getGeneByPosition($self, $start, $end, $contig, $pipeline, $pageSize, $offset)
+Execute a GET request, asking for genes by position
+Return a Report_HTML_DB::Models::Services::PagedResponse with a list of Report_HTML_DB::Models::Application::Feature as response
+
+| Parameters | Description |
+| :-- | :-- |
+| start | Start position |
+| end | End position |
+| pipeline | Scalar variable with pipeline ID |
+| pageSize | Scalar variable with the page size |
+| offset | Scalar variable with the offset |
+| contig | Scalar variable with feature ID from contig |
+
+### getTargetClass($self, $pipeline_id)
+Execute a GET request, asking by target classes in database<br />
+Return a Report_HTML_DB::Models::Services::BaseResponse with a list of target classes as response
+
+| Parameters | Description |
+| :-- | :-- |
+| pipeline_id | Pipeline ID |
+
+### getSimilarityEvidenceProperties($self, $feature_id)
+Execute a GET request, asking by similarity evidence properties of a evidence
+Return a Report_HTML_DB::Models::Services::BaseResponse with a hash of properties
