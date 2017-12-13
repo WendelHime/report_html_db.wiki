@@ -348,5 +348,36 @@ Return a Report_HTML_DB::Models::Services::BaseResponse with a list of target cl
 | pipeline_id | Pipeline ID |
 
 ### getSimilarityEvidenceProperties($self, $feature_id)
-Execute a GET request, asking by similarity evidence properties of a evidence
-Return a Report_HTML_DB::Models::Services::BaseResponse with a hash of properties
+Execute a GET request, asking by similarity evidence properties from a evidence
+Return a Report_HTML_DB::Models::Services::BaseResponse with a hash of properties as response
+
+| Parameters | Description |
+| :-- | :-- |
+| feature_id | Feature ID from evidence |
+
+### getIdentifierAndDescriptionSimilarity($self, $feature_id)
+Execute a GET request, asking by identifier and description from a similarity evidence
+Return a Report_HTML_DB::Models::Services::BaseResponse with a hash composed by identifier and description properties, as response
+
+| Parameters | Description |
+| :-- | :-- |
+| feature_id | Feature ID from evidence |
+
+### getIntervalEvidenceProperties($self, $feature, $typeFeature, $pipeline)
+Execute a GET request, asking by interval evidence properties from a evidence
+Return a Report_HTML_DB::Models::Services::BaseResponse with a list of hashs composed by key and values as a response
+
+| Parameters | Description |
+| :-- | :-- |
+| feature | Feature ID from evidence |
+| typeFeature | Component name |
+| pipeline | Pipeline ID |
+
+### getGOResultsByFeatureID($self, $pipeline_id, $feature_id)
+Execute a GET request, asking by GO results based on feature ID
+Return a Report_HTML_DB::Models::Services::BaseResponse with a list of GO results as response
+
+| Parameters | Description |
+| :-- | :-- |
+| pipeline_id | Pipeline ID |
+| feature_id | Feature ID |
