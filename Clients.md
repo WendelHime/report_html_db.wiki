@@ -86,7 +86,7 @@ Returns a Report_HTML_DB::Models::Services::BaseResponse with pipeline_id as res
 
 ### getRibosomalRNAs($self, $pipeline)
 Method used to get ribosomal RNAs from database<br />
-Returns a Report_HTML_DB::Models::Services::BaseResponse with a list of [Report_HTML_DB::Models::Application::RBSSearch](/WendelHime/report_html_db/wiki/Models#report_html_dbmodelsapplicationrbssearch) response.
+Returns a Report_HTML_DB::Models::Services::BaseResponse with a list of ribosomal RNAs available on database response.
 
 | Parameters | Description |
 | :-- | :-- |
