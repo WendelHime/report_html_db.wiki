@@ -321,7 +321,7 @@ Returns a referenced hash composed by identifier and description
 | :-- | :-- |
 | feature_id | Feature ID |
 
-###intervalEvidenceProperties ( $self, $feature_id )
+### intervalEvidenceProperties ( $self, $feature_id )
 Method used to realize search by interval evidence properties<br />
 Returns a referenced list with referenced hashes of keys and values properties
 
@@ -329,7 +329,7 @@ Returns a referenced list with referenced hashes of keys and values properties
 | :-- | :-- |
 | feature_id | Feature ID |
 
-###getGOResultsByFeatureID ($self, $pipeline_id, $feature_id)
+### getGOResultsByFeatureID ($self, $pipeline_id, $feature_id)
 Method used to get GO results from feature ID<br />
 Returns a referenced list of GO results annotated
 
