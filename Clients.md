@@ -94,7 +94,7 @@ Returns a Report_HTML_DB::Models::Services::BaseResponse with a list of ribosoma
 
 ### getrRNASearch($self, $parameters)
 Method used to request a search for rRNA<br />
-Returns a Report_HTML_DB::Models::Services::PagedResponse with array of feature IDs of rRNA results as response
+Returns a Report_HTML_DB::Models::Services::PagedResponse with array of feature IDs of rRNA results as response<br />
 The next table, illustrates keys and descriptions which compose the hash reference $parameters
 
 | Key | Descriptions |
@@ -223,6 +223,7 @@ The following table list key-value hash table parameters:
 | sigP | Scalar variable if you want the phobius with result with signal peptide. If you don’t care: “sigPwhatever”, if you want: “sigPyes”, if you don’t want: “sigPno”  |
 | pageSize | Scalar variable with the page size |
 | offset | Scalar variable with the offset |
+| components | Scalar variable with annotation component names used |
 
 ### getTRNA($self, $parameters)
 Method used to get a list of tRNA annotated<br />
