@@ -1,7 +1,7 @@
 Repositories package was developed thinking in centralize functions which can be used by another applications, if you need to change something programmatically, you should change this package. This package is composed by two objects:
 
 - [BlastRepository](#blastrepository)
-- [SearchDatabaseRepository](#searchdatabsaerepository)<br />
+- [SearchDatabaseRepository](#searchdatabaserepository)<br />
 
 SearchDatabaseRepository is located in Organism-Service/lib/Organism/Service/Model/SearchDatabaseRepository.pm, in other words, SearchDatabaseRepository is created by report_html_db.pl script when he's executed.
 
