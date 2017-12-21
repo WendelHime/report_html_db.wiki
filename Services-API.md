@@ -76,6 +76,29 @@ Request method should be GET and must have an content-type header with the value
 Returns a  Report_HTML_DB::Models::Services::BaseResponse JSON, where in response property, has an object with the attribute “pipeline_id” from database. <br />
 Don’t need parameters. 
 
+### /SearchDatabase/GetRibosomalRNAs
+This method return ribosomal RNAs available in annotation database<br />
+Request method should be GET and must have an content-type header with the value "application/json". <br />
+Returns a Report_HTML_DB::Models::Services::BaseResponse JSON, which in response property, has a list with all ribosomal RNAs available in database.
+
+| Parameters | Description |
+| :-- | :-- |
+| pipeline | Pipeline ID |
+
+### /SearchDatabase/rRNA_search 
+
+Method used to make search of rRNA annotations. <br />
+Request method should be GET and must have an content-type header with the value "application/json". <br />
+Returns a  Report_HTML_DB::Models::Services::PagedResponse JSON, where in response property, has an list of feature IDs sorted by locus tag. 
+
+| Parameters | Description |
+| :-- | :-- |
+| pipeline | Pipeline ID |
+| pageSize | Quantity of elements |
+| offset   | Offset of search |
+| type     | Type of rRNA |
+| contig   | Contig ID |
+
 ### /SearchDatabase/Gene 
 
 This method is used to realize search by all genes in database. <br />
@@ -131,6 +154,39 @@ Returns a  Report_HTML_DB::Models::Services::BaseResponse JSON, where in respons
 | :-- | :-- |
 | feature | Feature ID |
 | pipeline | Pipeline ID |
+
+### /SearchDatabase/getIntervalEvidenceProperties
+
+Method used to return properties of evidences that the type is interval and basic data of everything isn't CDS<br />
+Request method should be GET and must have an content-type header with the value "application/json". <br />
+Returns a  Report_HTML_DB::Models::Services::BaseResponse JSON, where in response property, has an list of hashes with keys and values from evidence. 
+
+
+| Parameters | Description |
+| :-- | :-- |
+| feature | Feature ID |
+| typeFeature | Component name from feature |
+
+### /SearchDatabase/getSimilarityEvidenceProperties
+
+Method used to return properties of evidence typed like similarity<br />
+Request method should be GET and must have an content-type header with the value "application/json". <br />
+Returns a  Report_HTML_DB::Models::Services::BaseResponse JSON, where in response property, has an list of hashes with keys and values from evidence. 
+
+| Parameters | Description |
+| :-- | :-- |
+| feature | Feature ID |
+
+### /SearchDatabase/getIdentifierAndDescriptionSimilarity
+
+Method used to get identifier and description of similarity<br />
+Request method should be GET and must have an content-type header with the value "application/json". <br />
+Returns a  Report_HTML_DB::Models::Services::BaseResponse JSON, where in response property, has an hash with the properties "identifier" and "description". 
+
+| Parameters | Description |
+| :-- | :-- |
+| feature_id | Feature ID |
+
 
 ### /SearchDatabase/analysesCDS 
 
@@ -213,16 +269,128 @@ Returns a  Report_HTML_DB::Models::Services::PagedResponse JSON, where in respon
 | tRNAaa | Scalar variable to search tRNA by amino acid |
 | tRNAcd | Scalar variable to search tRNA by codon |
 
-### /SearchDatabase/rRNA_search 
+### /SearchDatabase/tandemRepeatsSearch
 
-Method used to make search of rRNA annotations. <br />
+Method used to get data of tandem repeats<br />
 Request method should be GET and must have an content-type header with the value "application/json". <br />
 Returns a  Report_HTML_DB::Models::Services::PagedResponse JSON, where in response property, has an list of feature IDs sorted by locus tag. 
 
 | Parameters | Description |
 | :-- | :-- |
-| pipeline | Pipeline ID |
-| pageSize | Quantity of elements |
-| offset   | Offset of search |
-| type     | Type of rRNA |
-| contig   | Contig ID |
+| pipeline | Scalar variable with pipeline ID |
+| pageSize | Scalar variable with the page size |
+| offset | Scalar variable with the offset |
+| contig | Scalar variable with feature ID from contig |
+| TRFrepSeq | Scalar variable with sequence in repetition unit |
+| TRFrepSize | Scalar variable with repetition units of bases |
+| TRFsize | Scalar variable which auxiliate search of repetition units of bases, if you want exatly value: “exact”, less: “orLess”, more: “orMore”, or none: "none" |
+| TRFrepNumMin | Scalar variable with occurrences in this min value |
+| TRFrepNumMax | Scalar variable with occurrences in this max value |
+
+### /SearchDatabase/ncRNASearch
+
+Method used to get data of non coding RNAs<br />
+Request method should be GET and must have an content-type header with the value "application/json". <br />
+Returns a  Report_HTML_DB::Models::Services::PagedResponse JSON, where in response property, has an list of feature IDs sorted by locus tag. 
+
+| Parameters | Description |
+| :-- | :-- |
+| pipeline | Scalar variable with pipeline ID |
+| pageSize | Scalar variable with the page size |
+| offset | Scalar variable with the offset |
+| contig | Scalar variable with feature ID from contig |
+| ncRNAtargetID | Scalar variable with target ID from RFAM |
+| ncRNAevalue | Scalar variable with evalue from result |
+| ncRNAevM | Scalar variable which auxiliate search with evalue result, if you want exatly value: “exact”, less: “orLess”, more: “orMore”, or none: "none"  |
+| ncRNAtargetName | Scalar variable with target name |
+| ncRNAtargetClass | Scalar variable with target class |
+| ncRNAtargetType | Scalar variable with target type |
+| ncRNAtargetDesc | Scalar variable with target description |
+
+### /SearchDatabase/transcriptionalTerminatorSearch
+Method used to get data of transcriptional terminators<br />
+Request method should be GET and must have an content-type header with the value "application/json". <br />
+Returns a  Report_HTML_DB::Models::Services::PagedResponse JSON, where in response property, has an list of feature IDs sorted by locus tag. 
+
+
+| Parameters | Description |
+| :-- | :-- |
+| pipeline | Scalar variable with pipeline ID |
+| pageSize | Scalar variable with the page size |
+| offset | Scalar variable with the offset |
+| contig | Scalar variable with feature ID from contig |
+| TTconf | Scalar variable with transcriptional termintators with confidence score |
+| TTconfM | Scalar variable which auxiliate search with confidence score result, if you want exatly value: “exact”, less: “orLess”, more: “orMore”, or none: "none" |
+| TThp | Scalar variable with transcriptional terminators with hairpin score |
+| TThpM | Scalar variable which auxiliate search with hairpin score result, if you want exatly value: “exact”, less: “orLess”, more: “orMore”, or none: "none" |
+| TTtail | Scalar variable with transcriptional terminators with tail score |
+| TTtailM | Scalar variable which auxiliate search with tail score result, if you want exatly value: “exact”, less: “orLess”, more: “orMore”, or none: "none" |
+
+### /SearchDatabase/rbsSearch
+Method used to get data of ribosomal binding sites<br />
+Request method should be GET and must have an content-type header with the value "application/json". <br />
+Returns a  Report_HTML_DB::Models::Services::PagedResponse JSON, where in response property, has an list of feature IDs sorted by locus tag. 
+
+| Parameters | Description |
+| :-- | :-- |
+| pipeline | Scalar variable with pipeline ID |
+| pageSize | Scalar variable with the page size |
+| offset | Scalar variable with the offset |
+| contig | Scalar variable with feature ID from contig |
+| RBSpattern | Scalar variable with a sequence pattern |
+| RBSshift | Scalar variable with "on" for true value or 0 for false, represents a search for all ribosomal binding site predictions that recommend a shift in start codon position |
+| RBSshiftM | Scalar variable with option values, if you want upstream, value should be "neg"; if you want downstream, value should be "pos"; if you want either, value should be "both"
+| RBSnewcodon | Scalar variable with "on" for true value or 0 for false, represents a search for all ribosomal binding site predictions that recommend a change of start codon |
+
+### /SearchDatabase/alienhunterSearch
+
+Method used to get data of horizontal gene transfers<br />
+Request method should be GET and must have an content-type header with the value "application/json". <br />
+Returns a  Report_HTML_DB::Models::Services::PagedResponse JSON, where in response property, has an list of feature IDs sorted by locus tag. 
+
+| Parameters | Description |
+| :-- | :-- |
+| pipeline | Scalar variable with pipeline ID |
+| pageSize | Scalar variable with the page size |
+| offset | Scalar variable with the offset |
+| contig | Scalar variable with feature ID from contig |
+| AHlen | Scalar variable with length of regions predicted |
+| AHlenM | Scalar variable which auxiliate search with length of regions predicted result, if you want exatly value: “exact”, less: “orLess”, more: “orMore”, or none: "none" |
+| AHscore | Scalar variable with value to get regions of score |
+| AHscM | Scalar variable which auxiliate search with regions of score result, if you want exatly value: “exact”, less: “orLess”, more: “orMore”, or none: "none" |
+| AHthr | Scalar variable with value to get regions of threshold |
+| AHthrM | Scalar variable which auxiliate search with regions of treshold result, if you want exatly value: “exact”, less: “orLess”, more: “orMore”, or none: "none" |
+
+### /SearchDatabase/geneByPosition
+Method used to get feature by position<br />
+Request method should be GET and must have an content-type header with the value "application/json". <br />
+Return a Report_HTML_DB::Models::Services::PagedResponse with a list of Report_HTML_DB::Models::Application::Feature as response
+
+
+| Parameters | Description |
+| :-- | :-- |
+| start | Start position |
+| end | End position |
+| pipeline | Scalar variable with pipeline ID |
+| pageSize | Scalar variable with the page size |
+| offset | Scalar variable with the offset |
+| contig | Scalar variable with feature ID from contig |
+
+### /SearchDatabase/targetClass
+Method used to get target class<br />
+Request method should be GET and must have an content-type header with the value "application/json". <br />
+Returns a  Report_HTML_DB::Models::Services::BaseResponse JSON, where in response property, has an list of target class values. 
+
+| Parameters | Description |
+| :-- | :-- |
+| pipeline_id | Pipeline ID |
+
+### /SearchDatabase/getGOResultsByFeatureID
+Method used to get GO results from feature ID<br />
+Request method should be GET and must have an content-type header with the value "application/json". <br />
+Returns a  Report_HTML_DB::Models::Services::BaseResponse JSON, where in response property, has an list of GO results annotated. 
+
+| Parameters | Description |
+| :-- | :-- |
+| feature_id | Feature ID |
+| pipeline_id | Pipeline ID |
