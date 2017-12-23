@@ -65,17 +65,7 @@ Don't return nothing
 
 | Parameters | Description |
 | :-- | :-- |
-| type | Tag to file to be downlaoded(
-'ag' to download all genes,
-'trg' to download tRNA sequences,
-'rrg' to download rRNA squences, 
-'oncg' to download RNA sequences,
-'pro' to download all nucleotidic sequences,
-'ac' to download all contig sequences,
-'tt' to download all transcriptional terminators sequence ,
-'ftb' to download feature table submission reports,
-'eft' to download feature table artemis reports,
-'gff' to download GFF3 reports) |
+| type | Tag to file to be downlaoded('ag' to download all genes, 'trg' to download tRNA sequences, 'rrg' to download rRNA squences, 'oncg' to download RNA sequences, 'pro' to download all nucleotidic sequences, 'ac' to download all contig sequences, 'tt' to download all transcriptional terminators sequence, 'ftb' to download feature table submission reports, 'eft' to download feature table artemis reports, 'gff' to download GFF3 reports) |
 
 
 ### /DownloadSequence
