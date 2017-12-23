@@ -148,3 +148,29 @@ Returns a Report_HTML_DB::Models::Services::BaseResponse which in response, ther
 | contigStart | Start position |
 | contigEnd | End position |
 | revCompContig | Do you want it reverse complemented? |
+
+## Blast
+This REST controller execute BLAST request service<br />
+
+### /Blast/search
+This function execute a service request to execute a BLAST search and fancy_blast.pl
+Returns a Report_HTML_DB::Models::Services::BaseResponse which in response there is a image codified in Base64 and the HTML BLAST response.
+
+| Parameters | Description |
+| :-- | :-- |
+| PROGRAM | Program name (blastn, blastp, blastx, tblastn, tblastx) |
+| DATALIB | Data lib(PMN_genome_1 for all genes - nucleotidic  sequences, PMN_genes_1 for contigs in nucleotidic sequence, PMN_prot_1 for protein sequences) |
+| QUERY_FROM | Set subsequence from |
+| QUERY_TO | Set subsequence to |
+| FILTER | Set filters(for low complexity use "L" value) |
+| EXPECT | [Read more here](http://puma.icb.usp.br/blast/docs/newoptions.html#expect) |
+| MAT_PARAM | [Read more here](http://puma.icb.usp.br/blast/docs/matrix_info.html) |
+| UNGAPPED_ALIGNMENT | "is_set" if you want a ungapped alignment |
+| GENETIC_CODE | [Read more here](http://puma.icb.usp.br/blast/docs/newoptions.html#gencodes) |
+| DB_GENETIC_CODE | [Read more here](http://puma.icb.usp.br/blast/docs/newoptions.html#gencodes) |
+| COST_OPEN_GAP | [Read more here](http://puma.icb.usp.br/blast/docs/matrix_info.html) |
+| COST_EXTEND_GAP | [Read more here](http://puma.icb.usp.br/blast/docs/matrix_info.html) |
+| WORD_SIZE | Word size for wordfinder algorithm (length of best perfect match) |
+| ALIGNMENT_VIEW | [Read more here](http://puma.icb.usp.br/blast/docs/options.html#alignmentviews) |
+| DESCRIPTIONS | [Read more here](http://puma.icb.usp.br/blast/docs/newoptions.html#descriptions) |
+| ALIGNMENTS | [Read more here](http://puma.icb.usp.br/blast/docs/newoptions.html#alignments) |
