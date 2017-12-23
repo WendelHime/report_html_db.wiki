@@ -65,11 +65,11 @@ Don't return nothing
 
 | Parameters | Description |
 | :-- | :-- |
-| type | Tag to file to be downlaoded('ag' to download all genes, 'trg' to download tRNA sequences, 'rrg' to download rRNA squences, 'oncg' to download RNA sequences, 'pro' to download all nucleotidic sequences, 'ac' to download all contig sequences, 'tt' to download all transcriptional terminators sequence, 'ftb' to download feature table submission reports, 'eft' to download feature table artemis reports, 'gff' to download GFF3 reports) |
+| type | Tag to file to be downlaoded(<br />'ag' to download all genes, <br />'trg' to download tRNA sequences, <br />'rrg' to download rRNA squences, <br />'oncg' to download RNA sequences, <br />'pro' to download all nucleotidic sequences, <br />'ac' to download all contig sequences, <br />'tt' to download all transcriptional terminators sequence, <br />'ftb' to download feature table submission reports, <br />'eft' to download feature table artemis reports, <br />'gff' to download GFF3 reports) |
 
 
 ### /DownloadSequence
-This action allow the user to download a stretch sequence
+This action allow the user to download a stretch sequence<br /> 
 Don't return nothing
 
 | Parameters | Description |
@@ -80,3 +80,71 @@ Don't return nothing
 | reverseComplement | Do you want a reverse complement? |
 
 
+## Site
+
+This is a mixed REST and common controller which is composed by some functions executed by Javascript when website application is running and there is some request events to be executed and some functions that allow the user to download some files. All functions here should be executed with a GET requisition, if it's a REST request, should have in header a parameter `"content-type" = "application/json"`.
+
+
+
+### /GetHTMLContent
+Method used to get HTML content from file by filepath<br />
+Returns a Report_HTML_DB::Models::Services::BaseResponse which in response, there's the HTML content.
+
+| Parameters | Description |
+| :-- | :-- |
+| filepath | Filepath to HTML required inside root directory |
+
+
+### /Components
+Method used to get all Components used in annotations<br />
+Returns a Report_HTML_DB::Models::Services::BaseResponse which in response, there's a components list. 
+Don't receive any parameter
+
+### /FileByComponentID
+Method used to get file by component id<br /> 
+Returns compressed file with all annotations from a gene
+
+| Parameters | Description |
+| :-- | :-- |
+| id | Feature ID |
+
+### /ViewResultByComponentID
+Method used to view result by component ID<br /> 
+Returns annotation result
+
+
+| Parameters | Description |
+| :-- | :-- |
+| locus_tag| Feature ID |
+| name | Component name |
+
+
+### /ViewFileByContigAndType
+Method used to view result by contig and type which type is a substring of a component name<br /> 
+Returns annotation result
+
+| Parameters | Description |
+| :-- | :-- |
+| type | Component name |
+| contig  | Contig name |
+
+### /DownloadFileByContigAndType
+Method used to download file by contig and type<br /> 
+Returns annotation result
+
+| Parameters | Description |
+| :-- | :-- |
+| type | Component name |
+| contig  | Contig name |
+
+
+### /Contig
+Method used to realize search by contigs, optional return a stretch or a reverse complement<br />
+Returns a Report_HTML_DB::Models::Services::BaseResponse which in response, there's an object with Contig information. 
+
+| Parameters | Description |
+| :-- | :-- |
+| contig | Contig ID |
+| contigStart | Start position |
+| contigEnd | End position |
+| revCompContig | Do you want it reverse complemented? |
