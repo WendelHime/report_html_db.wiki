@@ -11,7 +11,8 @@
    - [Models](/WendelHime/report_html_db/wiki/Models)
    - [Clients](/WendelHime/report_html_db/wiki/Clients)
    - [Repositories](/WendelHime/report_html_db/wiki/Repositories) <br />
-4. Deploy<br />
-4.1 Apache<br />
-4.2 Docker<br />
+4. [Deploy](/WendelHime/report_html_db/wiki/Deploy)<br />
+4.1 [Considerations](/WendelHime/report_html_db/wiki/Deploy#considerations)<br />
+4.2 [Apache](/WendelHime/report_html_db/wiki/Deploy#apache)<br />
+4.3 [Docker](/WendelHime/report_html_db/wiki/Deploy#docker)<br />
 5. [Questions and feedback](/WendelHime/report_html_db/wiki/Questions-and-feedback)<br />
