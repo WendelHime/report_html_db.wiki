@@ -1,8 +1,8 @@
 In this documentation we're going to show three ways to deploy/turn available the generated results from `report_html_db.pl`. See by yourself the options and choose which one is more conviniet for your case.
 
-* [Lightweight mode](#lightweight-mode)
-* [Apache](#apache)
-* [Docker](#docker)
+* [Lightweight mode](#lightweight-mode) - use this mode when you want to run locally, see how it works, and execte some tests. Please, always after run, make your own tests and see if everything is right.
+* [Apache](#apache) - use this mode when you want to have a real service to share, log control, and you have a minimal notion about what the hell are you doing. 
+* [Docker](#docker) - use this mode when you don't want to lose some time installing all dependences
 
 # Considerations  
 
@@ -34,6 +34,7 @@ If you want to change connection with database you'll need to access `Organism-S
     options  => {},
 );
 ```
+**Remember, you have to change access permission in database configuration!**
 
 ## Set REST URL for Services in Website application
 If you want to set REST endpoint variable which will be used by Website application, you'll need to change `Organism-Website/organism_website.conf`:
@@ -41,9 +42,8 @@ If you want to set REST endpoint variable which will be used by Website applicat
 ```yml
 rest_endpoint http://127.0.0.1/organism_services
 ```
-
+ 
 # Lightweight mode
-I recommend use this mode when you want to run locally, see how it works, and execte some tests. Please, always after run, make your own tests and see if everything is right for you.<br />
 Both application results have been developed using Catalyst Web Framework, the framework provides the possibility to run a local server script, you can run both of them with the following commands:
 
 ```zsh
@@ -54,7 +54,6 @@ Both application results have been developed using Catalyst Web Framework, the f
 You'll be able to access website in [http://localhost](http://localhost) and you can access services endpoint in [http://localhost:3000](http://localhost:3000).<br /> 
 
 # Apache
- I recommend use this mode when you want to have a real service to share, log control, and you have a minimal notion about what the hell are you doing.
 You'll need to install some dependences:
 
 ```zsh
@@ -145,3 +144,76 @@ sudo a2ensite 000-default
 sudo /etc/init.d/apache2 restart
 ```
 
+# Docker
+If you don't have docker installed, [here is a documentation](https://docs.docker.com/engine/installation). Choose your platform and follow instructions, they're very well explained.<br />
+You have two options to run the project:
+* Use the image `wendelhime/platypus:latest` and create a container with a shared volume composed by the filepath to the application result; 
+* Use the image `wendelhime/platypus:website` or `wendelhime/platypus:services` in a `docker-compose.yml` file and create a docker service, in this way, you can create more replicas of containers,  limit process capacity, memory consume.
+
+## Create a container
+The docker image `wendelhime/platypus:latest` have by default a auxiliar script, if you run the following command, you'll have the help message:
+
+```zsh
+docker run --rm wendelhime/platypus:latest
+usage: auxiliar.py [-h] [--restendpoint RESTENDPOINT] [--dbname DBNAME]
+                   [--dbhost DBHOST] [--dbusername DBUSERNAME]
+                   [--dbpassword DBPASSWORD]
+                   organism {website,service}
+
+This is a auxiliar script responsible to run result applications from
+report_html_db.pl in Docker.
+
+positional arguments:
+  organism              Organism first name
+  {website,service}     Application type to be runned
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --restendpoint RESTENDPOINT
+                        Services REST endpoint URL, if you're running website,
+                        this is required
+  --dbname DBNAME       Database name
+  --dbhost DBHOST       Database host URL
+  --dbusername DBUSERNAME
+                        Database username
+  --dbpassword DBPASSWORD
+                        Database password
+```
+
+Execute the following command to run services application:
+
+```zsh
+docker run -v /your/filepath/to/Organism-Services:/Organism-Services -p 3000:80 --rm --name Organism-Website wendelhime/platypus:latest Organism service --dbname organism_db --dbhost 127.0.0.1 --dbusername username --dbpassword password
+```
+
+You need to share the filepath of the projects with the container, you can use the docker parameter `-v /var/www/Organism-Services:/Organism-Services`, if you want to change default port, you can use `-p 3000:80` parameter and replace "3000" port. After the image name, you should pass the script parameters. The script follow [considerations](#considerations) section and autommatically apply changes.<br /><br />
+Execute the following command to run website application:
+
+```zsh
+docker run -v /your/filepath/to/Organism-Website:/Curtobacterium-Website -it --rm wendelhime/platypus:latest Curtobacterium website --restendpoint http://127.0.0.1:80  
+```
+
+## Docker service
+First of all download the [docker-compose file](https://raw.githubusercontent.com/WendelHime/Docker-Platypus/master/docker-platypus-services/docker-compose.yml "docker-compose.yml"), you'll need to change volume parameter, and if you want, access port. Before execute, you need to set variables of organism and finally execute the command:
+
+```zsh
+ORGANISM=Curtobacterium TYPE=service DBNAME=curtobacterium_db DBUSERNAME=username DBPASSWORD=password docker stack deploy -c docker-compose.yml platypus-services
+
+```
+
+You can access services log with:
+
+```zsh
+docker service logs -f platypus-services_web
+```
+
+You can use [this docker-compose file](https://raw.githubusercontent.com/WendelHime/Docker-Platypus/master/docker-platypus-website/docker-compose.yml "docker-compose.yml") to execute website project, you'll need to change volume parameter also, ports, and set variables before execute:
+
+```zsh
+ORGANISM=Curtobacterium TYPE=website RESTENDPOINT=http://localhost docker stack deploy -c docker-compose.yml platypus-website
+```
+
+You can access website log with:
+```zsh
+docker service logs -f platypus-website_web
+```
