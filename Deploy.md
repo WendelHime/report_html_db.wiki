@@ -147,8 +147,8 @@ sudo /etc/init.d/apache2 restart
 # Docker
 If you don't have docker installed, [here is a documentation](https://docs.docker.com/engine/installation). Choose your platform and follow instructions, they're very well explained.<br />
 You have two options to run the project:
-* Use the image `wendelhime/platypus:latest` and create a container with a shared volume composed by the filepath to the application result; 
-* Use the image `wendelhime/platypus:website` or `wendelhime/platypus:services` in a `docker-compose.yml` file and create a docker service, in this way, you can create more replicas of containers,  limit process capacity, memory consume.
+* Use the image `wendelhime/platypus:latest` and [create a container](#create-a-container) with a shared volume composed by the filepath to the application result; 
+* Use the image `wendelhime/platypus:website` or `wendelhime/platypus:services` in a `docker-compose.yml` file and create a [docker service](#docker-service), in this way, you can create more replicas of containers,  limit process capacity, memory consume.
 
 ## Create a container
 The docker image `wendelhime/platypus:latest` have by default a auxiliar script, if you run the following command, you'll have the help message:
