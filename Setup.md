@@ -18,7 +18,7 @@ cpan SQL::Library Catalyst::Model::DBI::SQL::Library Catalyst::Model::DBI
 ```
 <br />
 
-Here we're going to download some files needed by application's result like [assets.tar.gz](/WendelHime/report_html_db/report_html_db/assets.tar.gz) (composed by standard CSS and JavaScript compressed files),  [example.json](/WendelHime/report_html_db/master/report_html_db/example.json) the JSON configuration file([read more here](/WendelHime/report_html_db/wiki/Creating-JSON-file-for-Website-pages)) and configuration file (example)[/WendelHime/report_html_db/master/report_html_db/example.conf]([read more here](/WendelHime/report_html_db/wiki/Creating-config-file))
+Here we're going to download some files needed by application's result like [assets.tar.gz](/WendelHime/report_html_db/blob/master/report_html_db/assets.tar.gz) (composed by standard CSS and JavaScript compressed files),  [example.json](/WendelHime/report_html_db/blob/master/report_html_db/example.json) the JSON configuration file([read more here](/WendelHime/report_html_db/wiki/Creating-JSON-file-for-Website-pages)) and [configuration file](/WendelHime/report_html_db/blob/master/report_html_db/example.conf)([read more here](/WendelHime/report_html_db/wiki/Creating-config-file))
 ```zsh
 wget https://github.com/WendelHime/report_html_db/blob/master/report_html_db/assets.tar.gz?raw=true -O “assets.tar.gz”
 wget https://raw.githubusercontent.com/WendelHime/report_html_db/master/report_html_db/example.json
