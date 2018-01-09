@@ -2,7 +2,7 @@ report_html_db.pl as a part of the platform EGene2, must be executed using bigou
 ```zsh
 bigou_m.pl --help
 ```
-Execute the following commnad to run report_html_db.pl:
+If you've following getting started section, you passed through setup and we hope you have seen [configurations before execute](/WendelHime/report_html_db/wiki/Setup#configurations-before-execute). Execute the following commnad to run report_html_db.pl:
 ```zsh
 bigou_m.pl --conf example.conf -d organism_db -u username -p password -h localhost -o output_dir
 ```
