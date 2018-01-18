@@ -166,6 +166,7 @@ report_html_db.pl in Docker.
 positional arguments:
   organism              Organism first name
   {website,service}     Application type to be runned
+  port                  Port used to access application
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -183,14 +184,14 @@ optional arguments:
 Execute the following command to run services application:
 
 ```zsh
-docker run -v /your/filepath/to/Organism-Services:/Organism-Services -p 3000:80 --rm --name Organism-Website wendelhime/platypus:latest Organism service --dbname organism_db --dbhost 127.0.0.1 --dbusername username --dbpassword password
+docker run -v /your/filepath/to/Organism-Services:/Organism-Services --net=host --rm --name Organism-Website wendelhime/platypus:latest Organism service 80 --dbname organism_db --dbhost 127.0.0.1 --dbusername username --dbpassword password
 ```
 
-You need to share the filepath of the projects with the container, you can use the docker parameter `-v /var/www/Organism-Services:/Organism-Services`, if you want to change default port, you can use `-p 3000:80` parameter and replace "3000" port. After the image name, you should pass the script parameters. The script follow [considerations](#considerations) section and autommatically apply changes.<br /><br />
+You need to share the filepath of the projects with the container, you can use the docker parameter `-v /var/www/Organism-Services:/Organism-Services`. After the image name, you should pass the script parameters. The script follow [considerations](#considerations) section and autommatically apply changes.<br /><br />
 Execute the following command to run website application:
 
 ```zsh
-docker run -v /your/filepath/to/Organism-Website:/Curtobacterium-Website -it --rm wendelhime/platypus:latest Curtobacterium website --restendpoint http://127.0.0.1:80  
+docker run -v /your/filepath/to/Organism-Website:/Curtobacterium-Website --net=host -it --rm wendelhime/platypus:latest Curtobacterium website 3000 --restendpoint http://127.0.0.1:80  
 ```
 
 ## Docker service
