@@ -15,6 +15,7 @@ cpan DBIx::Class DBD::Pg Catalyst::Devel Catalyst::Runtime YAML Archive::Zip Fil
 cpan Catalyst::Action::REST Catalyst::ScriptRunner  Catalyst::View::TT Catalyst::View::JSON Catalyst::Model::DBIC::Schema DBIx::Class::Schema::Loader MooseX::NonMoose DBIx::Class::Helper::ResultSet::SetOperations Catalyst::Restarter Catalyst::Model::Adaptor Catalyst::Model::DBI MooseX::Storage Catalyst::Controller::REST Catalyst::Model::DBIC::Schema Archive::Zip Catalyst::Engine::Apache
 cpan Capture::Tiny DBI Task::Catalyst Task::Plack Reindeer
 cpan SQL::Library Catalyst::Model::DBI::SQL::Library Catalyst::Model::DBI
+cpan LWP::UserAgent::Cached
 ```
 <br />
 
