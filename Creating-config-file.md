@@ -86,6 +86,9 @@ Set component list <br /><br />
 Set path to annotation directory (where you can find results of annotation components)<br /><br />
 `annotation_dir=/home/wendelhlc/teste_database/upload_xml/epicoccum/output`
 
+# filepath_assets
+Set filepath for assets.tar.gz file, you can [download here](https://github.com/WendelHime/report_html_db/blob/master/report_html_db/assets.tar.gz?raw=true)
+`filepath_assets=/home/wendelhlc/git/report_html_db/report_html_db/assets.tar.gz`
 # Colors parameters
 The following parameters can be used to set colors of the page:<br /><br />
 `color_primary = "#94618e"`<br />
